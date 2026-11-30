@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galleon Club · Back office</title><meta name="theme-color" content="#0F1B2D"><link rel="icon" href="icona.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F1B2D;--ink2:#1A2B45;--gold:#E0B252;--gold2:#F6E7C4;--bg:#F7F7F5;--card:#fff;--txt:#151A23;--mute:#6E7584;--line:#E8E8E4;--ok:#1F9D63;--okb:#E3F5EC;--ko:#D6453D;--kob:#FBE9E7;--warn:#D98A1B;--warnb:#FDF1DD;--blu:#2E63E6;--blub:#E8EEFD}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.hidden{display:none!important}a{color:var(--blu)}
+#app{display:flex;min-height:100vh}
+nav{width:260px;flex:0 0 260px;background:var(--ink);color:#B9C3D3;padding:20px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
+nav .brand{display:flex;gap:10px;align-items:center;padding:0 8px 22px}nav .brand i{width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+nav .brand b{color:#fff;display:block;font-size:19px;letter-spacing:.3px}nav .brand small{font-size:13px;color:#7D8AA0}
+nav button{display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;padding:13px 14px;border-radius:12px;font-weight:600;text-align:left;font-size:17px}
+nav button:hover{background:#ffffff0d}nav button.on{background:var(--ink2);color:#fff;box-shadow:inset 3px 0 var(--gold)}
+nav .n{margin-left:auto;background:var(--ko);color:#fff;border-radius:9px;font-size:11px;padding:1px 7px}
+nav .me{margin-top:auto;padding:12px;border-top:1px solid #ffffff14;font-size:14.5px}nav .me b{color:#fff;display:block}nav .me button{padding:6px 0;font-size:12.5px}
+main{flex:1;min-width:0;padding:22px 38px 80px;max-width:1500px}
+#qs{position:relative;margin:0 0 22px}#qs input{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 48px;font-size:17px;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27 fill=%27none%27 stroke=%27%236E7584%27 stroke-width=%272%27%3E%3Ccircle cx=%279%27 cy=%279%27 r=%277%27/%3E%3Cpath d=%27M14 14l5 5%27/%3E%3C/svg%3E") 16px center no-repeat}#qs input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+#qs kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:#F1F1EE;border-radius:6px;padding:2px 8px;font-size:13px;color:var(--mute)}
+#qsR{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(16,24,40,.12);z-index:25;max-height:420px;overflow:auto}#qsR div{padding:12px 18px;cursor:pointer;display:flex;gap:12px;align-items:center}#qsR div:hover,#qsR div.on{background:#FBF6EA}
+.cbar{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:12px}.cbar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mute)}.cbar i{display:block;width:100%;background:var(--gold);border-radius:6px 6px 0 0;min-height:3px}.cbar div.oggi i{background:var(--ink)}
+.st-row{display:grid;grid-template-columns:70px 1fr 70px 90px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #F0F0EC}.st-row:last-child{border:0}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}.hd h1{margin:0;font-size:32px;font-weight:800;letter-spacing:-.3px}.hd .sp{flex:1}.hd .sub{color:var(--mute);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(16,24,40,.04)}.card h3{font-size:19px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.kpi small{color:var(--mute);font-weight:600;font-size:15px;display:block}.kpi b{display:block;font-size:38px;font-weight:800;margin:4px 0 0;letter-spacing:-.5px}.kpi i{font-style:normal;font-size:14px;color:var(--mute)}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-size:16px;font-weight:700;background:var(--ink);color:#fff;white-space:nowrap}.btn.gold{background:var(--gold);color:var(--ink)}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--txt)}.btn.red{background:var(--ko)}.btn.ok{background:var(--ok)}.btn.sm{padding:9px 14px;font-size:15px;border-radius:10px}.btn:disabled{opacity:.45;cursor:default}
+.f{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;font-size:16px}textarea.f{min-height:90px;resize:vertical}
+label.l{display:block;font-size:14.5px;font-weight:700;color:#4A5262;margin:14px 0 6px}
+.srch{flex:1;min-width:260px;border:1px solid var(--line);border-radius:14px;padding:15px 18px;background:#fff;font-size:17px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:22px;padding:9px 16px;font-weight:600;font-size:15px}.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+table{width:100%;border-collapse:collapse}th{font-size:14px;color:var(--mute);font-weight:600;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:14px 12px;border-bottom:1px solid #F2EFE8;vertical-align:middle}
+tr.cl:hover td{background:#FBFAF6;cursor:pointer}tr.sel td{background:#FFF7E6}
+.bdg{display:inline-block;border-radius:8px;padding:3px 10px;font-size:13.5px;font-weight:700}.b-ok{background:var(--okb);color:var(--ok)}.b-ko{background:var(--kob);color:var(--ko)}.b-w{background:var(--warnb);color:var(--warn)}.b-b{background:var(--blub);color:var(--blu)}.b-g{background:#EFEDE7;color:#5E6575}
+.tag{display:inline-block;background:#F1EEE6;border-radius:8px;padding:4px 10px;font-size:14px;margin:0 4px 4px 0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--gold2);color:#8A6418;display:grid;place-items:center;font-weight:800;flex:0 0 40px}
+.muted{color:var(--mute);font-size:14.5px}.sez{font-weight:800;font-size:18px;margin:22px 0 10px}
+.split{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px -18px 14px;padding:0 18px}.tabs button{border:0;background:none;padding:12px 14px;font-size:16px;font-weight:700;color:var(--mute);border-bottom:2px solid transparent}.tabs button.on{color:var(--ink);border-color:var(--gold)}
+.cons{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #F2EFE8}.cons:last-child{border:0}.cons div{flex:1}.cons b{display:block}
+.sw{position:relative;width:44px;height:26px;flex:0 0 44px}.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:#D7D3CA;border-radius:20px;transition:.2s}.sw span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:var(--ok)}.sw input:checked+span:before{transform:translateX(18px)}.sw input:disabled+span{opacity:.5}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}.tl div{position:relative;padding:0 0 12px}.tl div:before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.ov{position:fixed;inset:0;background:rgba(15,27,45,.5);z-index:30;display:flex;justify-content:center;align-items:flex-start;padding:50px 16px;overflow:auto}
+.mod{background:#fff;border-radius:20px;width:100%;max-width:720px;padding:26px 28px}.mod h3{margin:0 0 10px;font-size:23px}.mf{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 24px;font-size:16px;border-radius:12px;z-index:50;font-weight:600}
+.bar{height:8px;background:#EEEBE3;border-radius:5px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+.note{background:var(--warnb);border:1px solid #F3D9A8;border-radius:12px;padding:14px 16px;color:#7A5410;font-size:15px}
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}
+#login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#22385A,var(--ink))}
+#login form{background:#fff;border-radius:22px;padding:36px;width:400px;display:flex;flex-direction:column;gap:10px}
+@media(max-width:900px){#app{flex-direction:column}nav{position:static;width:auto;height:auto;flex-direction:row;overflow-x:auto;padding:10px}nav .brand,nav .me{display:none}main{padding:18px 14px}.split,.g4,.g3,.g2{grid-template-columns:1fr}}
+</style>
+<script src="ambiente.js"></script></head>
+<body>
+<div id="login" class="hidden"><form id="lf"><div style="text-align:center"><div style="font-size:30px">⚓</div><h2 style="margin:4px 0 0">Galleon Club</h2><div class="muted">The Galleon Pub &amp; Pizzeria</div></div><input class="f" id="lem" type="email" placeholder="Email" required autocomplete="username"><input class="f" id="lpw" type="password" placeholder="Password" required autocomplete="current-password"><button class="btn gold">Entra</button><div id="lerr" style="color:var(--ko);text-align:center;font-weight:600;font-size:15px"></div></form></div>
+<div id="app" class="hidden"><nav id="nav"></nav><div style="flex:1;min-width:0"><div style="padding:22px 38px 0;max-width:1500px"><div id="qs"><input id="qsI" placeholder="Cerca un cliente per nome o telefono…" autocomplete="off"><kbd>Ctrl K</kbd><div id="qsR" class="hidden"></div></div></div><main id="main" style="padding-top:0"></main></div></div>
+<div id="root"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, createUserWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, orderBy, limit, startAfter, getDocs, getCountFromServer, getAggregateFromServer, sum, serverTimestamp, writeBatch, arrayUnion, arrayRemove, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBzpnM1H7Nk99bGqiKoFvJfZfUEhxYt1yI",authDomain:"galleon-club.firebaseapp.com",projectId:"galleon-club",storageBucket:"galleon-club.firebasestorage.app",messagingSenderId:"256580919264",appId:"1:256580919264:web:1639030e273fae781fd585"});
+const auth=getAuth(app),db=getFirestore(app);
+
+/* ---------- utilità ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,oggi=()=>iso(new Date());
+const addG=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return iso(d);},fa=n=>addG(oggi(),-n);
+const itD=s=>{if(!s)return"—";if(s.toDate)s=iso(s.toDate());s=String(s);return /^\d{4}-\d\d-\d\d/.test(s)?`${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}`:s;};
+const fmt=n=>Number(n||0).toLocaleString("it-IT");
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const telNorm=t=>{let x=String(t||"").replace(/\D/g,"");if(x.startsWith("00"))x=x.slice(2);if(x.length===10&&x.startsWith("3"))x="39"+x;return x.length>=8?x:"";};
+const iniz=n=>String(n||"?").trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800);};
+const cnt=async q=>{try{return (await getCountFromServer(q)).data().count;}catch(e){return null;}};
+const C=()=>collection(db,"clienti");
+const idxLink=e=>{const u=(String(e?.message||"").match(/https:\/\/console\.firebase\.google\.com\S+/)||[])[0];return u?`Serve un indice del database. <a href="${u}" target="_blank">Crealo con un clic</a> e riprova tra qualche minuto.`:esc(e?.code||e?.message||e);};
+function modal(t,html,onOk,ok="Salva",cls="ok"){const ov=document.createElement("div");ov.className="ov";ov.innerHTML=`<div class="mod"><h3>${esc(t)}</h3>${html}<div class="mf"><button class="btn ghost" data-x>${onOk?"Annulla":"Chiudi"}</button>${onOk?`<button class="btn ${cls}" data-ok>${esc(ok)}</button>`:""}</div></div>`;
+ $("#root").appendChild(ov);ov.querySelector("[data-x]").onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove();};
+ if(onOk)ov.querySelector("[data-ok]").onclick=async()=>{const b=ov.querySelector("[data-ok]");b.disabled=true;try{if(await onOk(ov)!==false)ov.remove();}catch(e){toast("Errore: "+(e.code||e.message));}b.disabled=false;};return ov;}
+const scarica=(nome,testo,tipo="text/csv")=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([testo],{type:tipo}));a.download=nome;a.click();};
+const csvTxt=r=>"﻿"+r.map(x=>x.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(";")).join("\n");
+const riempi=(t,v)=>String(t||"").replace(/@@\s*(\w+)\s*@@|\{(\w+)\}/g,(m,a,b)=>{const k=(a||b).toLowerCase();return v[k]!=null?String(v[k]):m;});
+const log=(azione,dett={})=>addDoc(collection(db,"registro"),{azione,...dett,da:S.me?.nome||S.me?.uid||"",daUid:S.me?.uid||"",il:serverTimestamp(),app:"galleon-club"}).catch(()=>{});
+
+/* ---------- stato ---------- */
+const S={me:null,cfg:{}};const isAdmin=()=>S.me?.ruolo==="admin";
+const RET={inattivoGg:60,conservazioneMesi:24,profilazioneMesi:12};
+
+/* ---------- navigazione ---------- */
+const MENU=[["home","📊","Panoramica"],["clienti","👥","Clienti"],["fidelity","⭐","Fidelity"],["segmenti","🎯","Segmenti"],["promo","🎟️","Promozioni"],["privacy","🛡️","Privacy GDPR"],["staff","🔑","Staff e ruoli"]];
+let PAG="home",RICH=0;
+function drawNav(){
+ $("#nav").innerHTML=`<div class="brand"><i>⚓</i><div><b>Galleon Club</b><small>CRM · Promo · Privacy</small></div></div>`+MENU.filter(m=>m[0]!=="staff"||isAdmin()).map(([k,ic,t])=>`<button data-p="${k}" class="${k===PAG?"on":""}">${ic} ${t}${k==="privacy"&&RICH?`<span class="n">${RICH}</span>`:""}</button>`).join("")+
+ `<div class="me"><b>${esc(S.me.nome||"")}</b>${isAdmin()?"Titolare":"Sala"}<br><button id="esci" style="border:0;background:none;color:#B9C3D3">Esci</button></div>`;
+ $$("#nav [data-p]").forEach(b=>b.onclick=()=>vai(b.dataset.p));$("#esci").onclick=()=>signOut(auth);
+}
+function vai(p){PAG=p;if(location.hash.slice(1)!==p)location.hash=p;drawNav();$("#main").innerHTML=`<div class="muted">Caricamento…</div>`;(P[p]||P.home)().catch(e=>{$("#main").innerHTML=`<div class="card">${idxLink(e)}</div>`;});}
+window.addEventListener("hashchange",()=>{const p=location.hash.slice(1);if(p&&p!==PAG&&P[p])vai(p);});
+
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";try{await signInWithEmailAndPassword(auth,$("#lem").value,$("#lpw").value);}catch(x){$("#lerr").textContent="Email o password errate";}};
+onAuthStateChanged(auth,async u=>{
+ if(!u){$("#login").classList.remove("hidden");$("#app").classList.add("hidden");return;}
+ const sd=await getDoc(doc(db,"staff",u.uid)).catch(()=>null);if(!sd||!sd.exists()){$("#lerr").textContent="Account non abilitato. Chiedi al titolare.";signOut(auth);return;}
+ S.me={uid:u.uid,...sd.data()};const c=await getDoc(doc(db,"impostazioni","locale")).catch(()=>null);S.cfg=c&&c.exists()?c.data():{};
+ const g=await getDoc(doc(db,"impostazioni","gdpr")).catch(()=>null);if(g&&g.exists())Object.assign(RET,g.data().ret||{});
+ if(S.cfg.marketing?.inattiviGg)RET.inattivoGg=S.cfg.marketing.inattiviGg;
+ $("#login").classList.add("hidden");$("#app").classList.remove("hidden");
+ if(isAdmin())RICH=await cnt(query(collection(db,"richiesteGdpr"),where("stato","==","aperta")))||0;
+ const p=location.hash.slice(1);vai(P[p]?p:"home");
+});
+const P={};
+
+
+/* ---------- RICERCA RAPIDA ---------- */
+(()=>{const I=$("#qsI"),Rr=$("#qsR");let L=[],sel=0,t;
+ const apri=id=>{Rr.classList.add("hidden");I.value="";CF.cur=id;CF.q="";if(PAG==="clienti")scheda(id);else vai("clienti");};
+ const draw=()=>{Rr.classList.toggle("hidden",!L.length);Rr.innerHTML=L.map((x,i)=>`<div class="${i===sel?"on":""}" data-q="${x.id}"><div class="av" style="width:34px;height:34px;flex-basis:34px;font-size:13px">${iniz(x.nome)}</div><div><b>${esc(x.nome)}</b><div class="muted">${esc(x.tel||"")}</div></div></div>`).join("");Rr.querySelectorAll("[data-q]").forEach(d=>d.onmousedown=()=>apri(d.dataset.q));};
+ I.oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{const q=I.value.trim();if(q.length<2){L=[];draw();return;}L=(await cerca(q)).slice(0,8);sel=0;draw();},150);};
+ I.onkeydown=e=>{if(e.key==="ArrowDown"){sel=Math.min(L.length-1,sel+1);draw();e.preventDefault();}if(e.key==="ArrowUp"){sel=Math.max(0,sel-1);draw();e.preventDefault();}if(e.key==="Enter"&&L[sel])apri(L[sel].id);if(e.key==="Escape"){L=[];draw();I.blur();}};
+ I.onblur=()=>setTimeout(()=>Rr.classList.add("hidden"),150);
+ document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();I.focus();}});
+})();
+
+/* ---------- PANORAMICA ---------- */
+P.home=async()=>{
+ const g=fa(RET.inattivoGg);
+ $("#main").innerHTML=`<div class="hd"><h1>Ciao ${esc((S.me.nome||"").split(" ")[0])} 👋</h1><span class="sp"></span><span class="sub">${new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}</span></div>
+ <div class="card" style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:10px"><h3 style="margin:0;flex:1">🌙 Stasera</h3><a class="btn ghost sm" style="text-decoration:none" href="sala.html" target="_blank">Apri la sala →</a></div><div class="grid g4" id="s1" style="margin-top:12px"></div><div class="grid g2" style="margin-top:6px"><div><div class="sez">Da tenere d'occhio</div><div id="s2" class="muted">…</div></div><div><div class="sez">Prenotazioni ultime 2 settimane</div><div id="s3" class="cbar"></div></div></div></div>
+ <div class="grid g4" id="k1">${["Clienti in archivio","Consenso marketing","Attivi ultimi "+RET.inattivoGg+" gg","Nuovi ultimi 30 gg"].map(t=>`<div class="card kpi"><small>${t}</small><b>…</b><i>&nbsp;</i></div>`).join("")}</div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3 style="margin:0 0 4px">Salute del database</h3><div class="muted">Quanto è completo e utilizzabile il tuo archivio</div><div id="k2" style="margin-top:12px">…</div></div>
+ <div class="card"><h3 style="margin:0 0 4px">Promo con QR – ultimi 30 giorni</h3><div class="muted">Coupon scaricati e usati in sala</div><div id="k3" style="margin-top:12px">…</div></div></div>
+ <div class="card" style="margin-top:14px"><div style="display:flex;align-items:center"><h3 style="margin:0;flex:1">⭐ Fidelity</h3><button class="btn ghost sm" onclick="location.hash='fidelity'">Apri →</button></div><div class="grid g4" id="k5" style="margin-top:12px"></div><div class="grid g2" style="margin-top:14px"><div><div class="sez" style="margin-top:0">Top 5 per punti</div><div id="k6" class="muted">…</div></div><div><div class="sez" style="margin-top:0">Premi da ritirare</div><div id="k7" class="muted">…</div></div></div></div>
+ <div class="card" style="margin-top:14px" id="k4"></div>`;
+ (async()=>{try{const oggiS=oggi(),ps=(await getDocs(query(collection(db,"prenotazioni"),where("data","==",oggiS)))).docs.map(d=>({id:d.id,...d.data()})).filter(p=>!["annullata","rifiutata","noshow"].includes(p.stato));
+   const cop=ps.reduce((a,p)=>a+(+p.persone||0),0),arr=ps.filter(p=>p.stato==="arrivato"),rich=ps.filter(p=>p.stato==="richiesta").length;
+   const ids=[...new Set(ps.map(p=>p.clienteId).filter(Boolean))].slice(0,80),CL=new Map();await Promise.all(ids.map(async id=>{const d=await getDoc(doc(db,"clienti",id)).catch(()=>null);if(d?.exists())CL.set(id,d.data());}));
+   const minP=PREMI()[0]?.punti||100,mmdd=oggiS.slice(5),ALL=/allerg|celiac|intoller|glutine|lattosio/i;
+   const ev=ps.map(p=>{const c=CL.get(p.clienteId)||{},i=[];if((c.tags||[]).includes("VIP"))i.push("⭐ VIP");if(c.dataNascita&&c.dataNascita.slice(5)===mmdd||/compleann/i.test((p.note||"")+(p.causale||"")))i.push("🎂 compleanno");if((c.puntiFidelity||0)>=minP)i.push("🎁 premio");if(ALL.test((p.note||"")+" "+(c.note||"")))i.push("⚠️ allergie");if((c.presenze||0)===0&&!p.walkin)i.push("🆕 prima volta");return {p,i};}).filter(x=>x.i.length).sort((a,b)=>String(a.p.ora).localeCompare(String(b.p.ora)));
+   $("#s1").innerHTML=[["Prenotazioni",ps.length],["Coperti",cop],["Già arrivati",arr.length],["Richieste web da gestire",rich]].map(([t,v])=>`<div class="kpi"><small>${t}</small><b>${fmt(v)}</b></div>`).join("");
+   $("#s2").innerHTML=ev.length?ev.map(({p,i})=>`<div class="st-row"><b>${esc(p.ora||"")}</b><span style="color:var(--txt)"><b>${esc(p.nome||"")}</b><br><span class="muted">${i.join(" · ")}</span></span><span>👥 ${p.persone||"?"}</span><span class="muted">${esc(p.tavolo||"—")}</span></div>`).join(""):"Nessun VIP, compleanno, premio o allergia segnalati stasera.";
+   const da=fa(13),pp=(await getDocs(query(collection(db,"prenotazioni"),where("data",">=",da)))).docs.map(d=>d.data()).filter(p=>p.data<=oggiS&&!["annullata","rifiutata"].includes(p.stato));
+   const giorni=[...Array(14)].map((_,i)=>addG(da,i)),cnt2=giorni.map(g=>pp.filter(p=>p.data===g).reduce((a,p)=>a+(+p.persone||0),0)),mx=Math.max(1,...cnt2),GGs=["D","L","M","M","G","V","S"];
+   $("#s3").innerHTML=giorni.map((g,i)=>`<div class="${g===oggiS?"oggi":""}" title="${itD(g)}: ${cnt2[i]} coperti"><span style="font-weight:700;color:var(--txt)">${cnt2[i]||""}</span><i style="height:${Math.round(cnt2[i]/mx*100)}%"></i>${GGs[new Date(g+"T12:00").getDay()]}</div>`).join("");
+  }catch(e){$("#s2").innerHTML=idxLink(e);}})();
+ const tot=await cnt(C())||0;
+ const [mkt,att,nuovi,prof,email,mai]=await Promise.all([cnt(query(C(),where("consensi.marketing","==",true))),cnt(query(C(),where("ultimaPresenza",">=",g))),cnt(query(C(),where("dataRegistrazione",">=",fa(30)))),cnt(query(C(),where("consensi.profilazione","==",true))),cnt(query(C(),where("email",">","")) ),cnt(query(C(),where("presenze","==",0)))]);
+ const pc=n=>tot&&n!==null?Math.round(n/tot*100):0;
+ $("#k1").innerHTML=[["Clienti in archivio",tot,""],["Consenso marketing",mkt,pc(mkt)+"% raggiungibili con le promo"],["Attivi ultimi "+RET.inattivoGg+" gg",att,pc(att)+"% del totale"],["Nuovi ultimi 30 gg",nuovi,""]].map(([t,v,s])=>`<div class="card kpi"><small>${t}</small><b>${v===null?"—":fmt(v)}</b><i>${s||"&nbsp;"}</i></div>`).join("");
+ const riga=(t,n,col="var(--ok)")=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><span>${t}</span><b>${n===null?"—":fmt(n)} <span class="muted">(${pc(n)}%)</span></b></div><div class="bar"><i style="width:${pc(n)}%;background:${col}"></i></div></div>`;
+ $("#k2").innerHTML=riga("Consenso marketing",mkt)+riga("Consenso profilazione",prof,"var(--blu)")+riga("Con email",email,"var(--gold)")+riga("Mai venuti (solo contatto)",mai,"var(--warn)");
+ const qc=w=>query(collection(db,"coupon"),where("creatoIl",">=",Timestamp.fromDate(new Date(Date.now()-30*864e5))),...w);
+ const [cs,cu]=await Promise.all([cnt(qc([])),cnt(qc([where("stato","==","usato")]))]);
+ $("#k3").innerHTML=`<div class="grid g3"><div class="kpi"><small>Scaricati</small><b>${fmt(cs)}</b></div><div class="kpi"><small>Usati</small><b>${fmt(cu)}</b></div><div class="kpi"><small>Ritorno</small><b>${cs?Math.round(cu/cs*100):0}%</b></div></div><button class="btn ghost sm" style="margin-top:10px" onclick="location.hash='promo'">Vai alle promozioni →</button>`;
+ (async()=>{const Q=query(C(),where("iscrittoFidelity","==",true)),minP=PREMI()[0]?.punti||100;
+  const [fi,ft,fp,fr]=await Promise.all([cnt(Q),cnt(query(Q,where("tessera",">",""))),getAggregateFromServer(Q,{t:sum("puntiFidelity")}).then(r=>r.data().t).catch(()=>null),cnt(query(Q,where("puntiFidelity",">=",minP)))]);
+  $("#k5").innerHTML=[["Iscritti",fi],["Con tessera QR",fi?`${fmt(ft)} <span style="font-size:16px;color:var(--mute)">(${fi&&ft!==null?Math.round(ft/fi*100):0}%)</span>`:ft],["Punti in circolo",fp],["Con premio da ritirare",fr]].map(([t,v])=>`<div class="kpi"><small>${t}</small><b>${v===null?"—":typeof v==="string"?v:fmt(v)}</b></div>`).join("");
+  try{const top=await getDocs(query(Q,orderBy("puntiFidelity","desc"),limit(5)));const P2=PREMI();
+   const riga=d=>{const c=d.data();return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F2EFE8;cursor:pointer" data-cc="${d.id}"><span><b>${esc(c.nome)} ${esc(c.cognome||"")}</b></span><b style="color:var(--warn)">${fmt(c.puntiFidelity)} pt</b></div>`;};
+   $("#k6").innerHTML=top.docs.map(riga).join("")||"Nessun iscritto";
+   const pr=top.docs.filter(d=>(d.data().puntiFidelity||0)>=minP);$("#k7").innerHTML=fr?`<div style="font-size:16px;color:var(--txt)"><b>${fmt(fr)}</b> clienti hanno abbastanza punti per un premio (da ${minP} punti).</div><button class="btn gold sm" style="margin-top:10px" id="k7b">🎁 Vedi l'elenco</button><div style="margin-top:8px">Il premio più vicino: ${esc(P2[0]?.nome||"")}. Invitali a tornare con una promo dal segmento “Clienti fedeli”.</div>`:"Nessuno al momento";
+   $$("[data-cc]").forEach(r=>r.onclick=()=>{CF.cur=r.dataset.cc;CF.q="";vai("clienti");});if($("#k7b"))$("#k7b").onclick=()=>{CF.f="premio";CF.q="";CF.pag=[];vai("clienti");};}catch(e){$("#k6").innerHTML=idxLink(e);$("#k7").innerHTML="";}})();
+ const todo=[];if(isAdmin()&&RICH)todo.push(`<b>${RICH}</b> richieste privacy da evadere (entro 30 giorni per legge) <a href="#privacy">Apri</a>`);
+ if(!S.cfg.titolare)todo.push(`Completa i dati del titolare in <a href="#privacy">Privacy GDPR → Impostazioni</a>`);
+ $("#k4").innerHTML=`<h3 style="margin:0 0 8px">Da fare</h3>${todo.length?todo.map(t=>`<div style="padding:6px 0">• ${t}</div>`).join(""):`<div class="muted">Tutto in ordine ✓</div>`}`;
+};
+
+/* ---------- CLIENTI ---------- */
+let IDX=null;
+async function caricaIndice(){if(IDX)return IDX;const s=await getDocs(collection(db,"indice")).catch(()=>null);IDX=[];(s?s.docs:[]).forEach(d=>{const v=d.data();(v.r?v.r.split("\n"):(v.nuovi||[])).forEach(r=>{const [id,nome,tel]=r.split("|");if(id)IDX.push({id,nome,tel,k:norm(nome)+" "+String(tel||"").replace(/\D/g,"")});});});return IDX;}
+async function cerca(q){await caricaIndice();const p=norm(q).split(/\s+/).filter(Boolean).map(x=>/^\+?\d+$/.test(x)?x.replace(/\D/g,""):x);const m=new Map();IDX.filter(x=>p.every(y=>x.k.includes(y))).forEach(x=>m.set(x.id,x));return [...m.values()];}
+const CF={f:"tutti",q:"",pag:[],cur:null,sel:new Set()};
+const FILTRI=()=>[["tutti","Tutti",[],[orderBy("dataRegistrazione","desc")]],["mkt","✉️ Marketing sì",[where("consensi.marketing","==",true)],[]],["nomkt","🚫 Marketing no",[where("consensi.marketing","==",false)],[]],["attivi","🟢 Attivi",[where("ultimaPresenza",">=",fa(RET.inattivoGg))],[orderBy("ultimaPresenza","desc")]],["inattivi","💤 Inattivi",[where("ultimaPresenza","<",fa(RET.inattivoGg))],[orderBy("ultimaPresenza","desc")]],["mai","🆕 Mai venuti",[where("presenze","==",0)],[]],["vip","⭐ VIP",[where("tags","array-contains","VIP")],[]],["compl","🎂 Compleanno a "+MESI[new Date().getMonth()],[where("tags","array-contains",MESI[new Date().getMonth()])],[]],["promo","🎟️ Hanno usato promo",[where("tags","array-contains","Promo usata")],[]],["premio","🎁 Premio da ritirare",[where("iscrittoFidelity","==",true),where("puntiFidelity",">=",(PREMI()[0]?.punti||100))],[orderBy("puntiFidelity","desc")]]];
+P.clienti=async()=>{
+ $("#main").innerHTML=`<div class="hd"><h1>Clienti</h1><span class="sub" id="cT"></span><span class="sp"></span>${isAdmin()?`<button class="btn ghost" id="cX">⬇ Esporta</button>`:""}<button class="btn gold" id="cN">+ Nuovo cliente</button></div>
+ <div style="display:flex;gap:10px"><input class="srch" id="cQ" placeholder="🔎 Cerca per nome, cognome o telefono" value="${esc(CF.q)}"></div>
+ <div class="chips">${FILTRI().map(([k,t])=>`<button class="chip ${CF.f===k?"on":""}" data-f="${k}">${t}</button>`).join("")}</div>
+ <div class="split"><div><div class="card" style="padding:4px 8px"><table><thead><tr><th>Cliente</th><th>Telefono</th><th>Visite</th><th>Ultima visita</th><th>Consensi</th></tr></thead><tbody id="cB"></tbody></table></div><div class="pager"><button class="btn ghost sm" id="cP">‹</button><span class="muted" id="cG"></span><button class="btn ghost sm" id="cNx">›</button></div></div><div id="cS"><div class="card muted">Seleziona un cliente per aprire la scheda.</div></div></div>`;
+ let docs=[];const F=()=>FILTRI().find(x=>x[0]===CF.f);
+ const carica=async()=>{const B=$("#cB");B.innerHTML=`<tr><td colspan="5" class="muted">Caricamento…</td></tr>`;
+  try{if(CF.q.trim()){const r=await cerca(CF.q);docs=(await Promise.all(r.slice(0,40).map(x=>getDoc(doc(db,"clienti",x.id))))).filter(d=>d.exists());$("#cT").textContent=`${r.length} trovati`;$("#cP").disabled=$("#cNx").disabled=true;$("#cG").textContent="";}
+   else{const f=F(),s=await getDocs(query(C(),...f[2],...f[3],...(CF.pag.length?[startAfter(CF.pag[CF.pag.length-1])]:[]),limit(25)));docs=s.docs;$("#cG").textContent=`Pagina ${CF.pag.length+1}`;$("#cP").disabled=!CF.pag.length;$("#cNx").disabled=s.docs.length<25;
+    cnt(query(C(),...f[2])).then(n=>$("#cT").textContent=n===null?"":fmt(n)+" clienti");}
+   B.innerHTML=docs.length?docs.map(d=>{const c=d.data(),k=c.consensi||{};return `<tr class="cl ${CF.cur===d.id?"sel":""}" data-c="${d.id}"><td><div style="display:flex;gap:10px;align-items:center"><div class="av" style="width:32px;height:32px;flex-basis:32px;font-size:14px">${iniz(c.nome+" "+(c.cognome||""))}</div><div><b>${esc(c.nome)} ${esc(c.cognome||"")}</b>${c.anonimizzato?' <span class="bdg b-g">anonimo</span>':""}</div></div></td><td>${esc(c.telefono||"")}</td><td>${CF.f==="premio"?`<b>${fmt(c.puntiFidelity)} pt</b>`:c.presenze||0}</td><td>${itD(c.ultimaPresenza)}</td><td>${k.marketing?'<span class="bdg b-ok">MKT</span>':'<span class="bdg b-g">MKT</span>'} ${k.profilazione?'<span class="bdg b-b">PROF</span>':""}</td></tr>`;}).join(""):`<tr><td colspan="5" class="muted">Nessun cliente</td></tr>`;
+   $$("[data-c]").forEach(r=>r.onclick=()=>{CF.cur=r.dataset.c;$$("tr.sel").forEach(x=>x.classList.remove("sel"));r.classList.add("sel");scheda(r.dataset.c);});
+  }catch(e){B.innerHTML=`<tr><td colspan="5">${idxLink(e)}</td></tr>`;}};
+ let t;$("#cQ").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{CF.q=e.target.value;CF.pag=[];carica();},250);};
+ $$("[data-f]").forEach(b=>b.onclick=()=>{CF.f=b.dataset.f;CF.q="";CF.pag=[];P.clienti();});
+ $("#cNx").onclick=()=>{CF.pag.push(docs[docs.length-1]);carica();};$("#cP").onclick=()=>{CF.pag.pop();carica();};
+ $("#cN").onclick=()=>modifica(null);
+ if($("#cX"))$("#cX").onclick=async()=>{const f=F();toast("Preparo il file…");const s=await getDocs(query(C(),...f[2],limit(25000)));
+  scarica(`clienti-${CF.f}-${oggi()}.csv`,csvTxt([["Nome","Cognome","Telefono","Email","Visite","Ultima visita","Marketing","Profilazione","Tag"],...s.docs.map(d=>{const c=d.data(),k=c.consensi||{};return[c.nome,c.cognome,c.telefono,c.email,c.presenze||0,c.ultimaPresenza||"",k.marketing?"sì":"no",k.profilazione?"sì":"no",(c.tags||[]).join(", ")];})]));
+  log("export clienti",{filtro:CF.f,righe:s.size});};
+ carica();if(CF.cur)scheda(CF.cur);
+};
+
+async function scheda(id,tab="profilo"){
+ const box=$("#cS");if(!box)return;const s=await getDoc(doc(db,"clienti",id));if(!s.exists()){box.innerHTML=`<div class="card muted">Cliente non trovato</div>`;return;}
+ const c={id,...s.data()},k=c.consensi||{};
+ box.innerHTML=`<div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="av" style="width:54px;height:54px;flex-basis:54px;font-size:18px">${iniz(c.nome+" "+(c.cognome||""))}</div><div style="flex:1;min-width:0"><b style="font-size:18px">${esc(c.nome)} ${esc(c.cognome||"")}</b><div class="muted">${esc(c.telefono||"")}${c.email?" · "+esc(c.email):""}</div></div><button class="btn ghost sm" id="sE">✎ Modifica</button></div>
+ <div class="grid g3" style="margin-top:14px;text-align:center"><div class="card" style="padding:10px"><b style="font-size:20px">${c.presenze||0}</b><div class="muted">visite</div></div><div class="card" style="padding:10px"><b style="font-size:20px">${fmt(c.puntiFidelity||0)}</b><div class="muted">punti</div></div><div class="card" style="padding:10px"><b style="font-size:15px">${itD(c.ultimaPresenza)}</b><div class="muted">ultima visita</div></div></div>
+ <div class="tabs">${[["profilo","Profilo"],["consensi","Privacy e consensi"],["storico","Storico"]].map(([k2,t])=>`<button data-t="${k2}" class="${k2===tab?"on":""}">${t}</button>`).join("")}</div><div id="sB"></div></div>`;
+ box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>scheda(id,b.dataset.t));$("#sE").onclick=()=>modifica(c);
+ const B=$("#sB");
+ if(tab==="profilo"){
+  B.innerHTML=`<div class="muted">Registrato il ${itD(c.dataRegistrazione)} · provenienza: ${esc(c.provenienza||c.origine||"—")}</div>
+  ${c.dataNascita?`<div style="margin-top:8px">🎂 ${itD(c.dataNascita)}</div>`:""}
+  <div class="sez" style="margin-top:14px">Tag</div><div>${(c.tags||[]).filter(t=>!/Fiammelle$|^Segno|^Nazionalit|^anno /.test(t)).map(t=>`<span class="tag">${esc(t)}${` <a href="#" data-rt="${esc(t)}" style="text-decoration:none;color:#999">×</a>`}</span>`).join("")||'<span class="muted">Nessun tag</span>'}</div>
+  <div style="display:flex;gap:8px;margin-top:6px"><input class="f" id="sTg" placeholder="Aggiungi tag…"><button class="btn sm" id="sTa">+</button></div>
+  <div class="sez">Note di servizio</div><div style="white-space:pre-line">${esc(c.note||"—")}</div><div class="muted" style="margin-top:4px">Le note su allergie servono solo al servizio in sala, non al marketing.</div>
+  <div id="sF"></div>
+  ${c.telefono?`<div style="margin-top:14px"><a class="btn ok sm" style="text-decoration:none" target="_blank" href="https://wa.me/${telNorm(c.telefono)}">💬 WhatsApp</a></div>`:""}`;
+  boxFidelity(c);
+  $("#sTa").onclick=async()=>{const t=$("#sTg").value.trim();if(!t)return;await updateDoc(doc(db,"clienti",id),{tags:arrayUnion(t)});scheda(id);};
+  B.querySelectorAll("[data-rt]").forEach(a=>a.onclick=async e=>{e.preventDefault();await updateDoc(doc(db,"clienti",id),{tags:arrayRemove(a.dataset.rt)});scheda(id);});
+ }
+ if(tab==="consensi"){
+  const L=(c.consensiLog||[]).slice().reverse();
+  const riga=(key,t,d,dis)=>`<div class="cons"><div><b>${t}</b><span class="muted">${d}</span></div><label class="sw"><input type="checkbox" data-k="${key}" ${k[key]?"checked":""} ${dis?"disabled":""}><span></span></label></div>`;
+  B.innerHTML=`${c.anonimizzato?`<div class="note">Cliente anonimizzato il ${itD(c.anonimizzatoIl)}: i dati personali sono stati cancellati.</div>`:""}
+  ${riga("privacy","Servizio (prenotazioni, coupon, fidelity)","Necessario per servirlo · base: contratto",true)}
+  ${riga("marketing","Marketing","WhatsApp, SMS, email con offerte · base: consenso",c.anonimizzato)}
+  ${riga("profilazione","Profilazione","Offerte su misura in base a visite e preferenze · base: consenso",c.anonimizzato)}
+  <div class="muted" style="margin-top:6px">Togliere un consenso è sempre possibile. Darlo dallo staff va fatto <b>solo se il cliente lo ha chiesto</b>: viene registrato col tuo nome.</div>
+  <div class="sez">Storico consensi</div>${L.length?`<div class="tl">${L.map(x=>`<div><b>${itD(x.data)}</b> · ${esc(x.fonte||"")}${x.da?" · "+esc(x.da):""}<div class="muted">marketing ${x.marketing?"✓":"✗"} · profilazione ${x.profilazione?"✓":"✗"}${x.versione?" · informativa "+esc(x.versione):""}</div></div>`).join("")}</div>`:`<div class="muted">Nessuno storico registrato${k.marketing?" (consenso importato da Pienissimo)":""}.</div>`}
+  ${isAdmin()?`<div class="sez">Diritti dell'interessato</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" id="gX">📦 Esporta i suoi dati</button><button class="btn red sm" id="gD" ${c.anonimizzato?"disabled":""}>🗑 Cancella (anonimizza)</button></div><div class="muted" style="margin-top:6px">Usa questi pulsanti quando il cliente esercita il diritto di accesso/portabilità o di cancellazione. L'azione viene registrata.</div>`:""}`;
+  B.querySelectorAll("[data-k]").forEach(x=>x.onchange=async()=>{const key=x.dataset.k,v=x.checked;
+   if(v&&!confirm("Confermi che il cliente ti ha chiesto ORA di dare questo consenso?")){x.checked=false;return;}
+   const nuovo={...k,[key]:v},lg={data:oggi(),fonte:v?"dato in sala su richiesta":"revocato",da:S.me.nome||"",marketing:!!nuovo.marketing,profilazione:!!nuovo.profilazione};
+   await updateDoc(doc(db,"clienti",id),{["consensi."+key]:v,consensiLog:arrayUnion(lg)});log("consenso "+key+(v?" dato":" revocato"),{cliente:id});toast("Consenso aggiornato");scheda(id,"consensi");});
+  if(isAdmin()){$("#gX").onclick=()=>esportaInteressato(c);if(!c.anonimizzato)$("#gD").onclick=()=>anonimizza(c);}
+ }
+ if(tab==="storico"){
+  B.innerHTML=`<div class="muted">Caricamento…</div>`;let pr=[],cp=[],ev=[];
+  try{pr=(await getDocs(query(collection(db,"prenotazioni"),where("clienteId","==",id),limit(80)))).docs.map(d=>d.data()).sort((a,b)=>String(b.data).localeCompare(String(a.data)));}catch(e){}
+  if(c.telefono)try{cp=(await getDocs(query(collection(db,"coupon"),where("telefono","==",c.telefono)))).docs.map(d=>d.data());}catch(e){}
+  try{ev=(await getDocs(query(collection(db,"clienti",id,"eventi"),orderBy("quando","desc"),limit(20)))).docs.map(d=>d.data());}catch(e){}
+  const st={arrivato:"b-ok",noshow:"b-ko",annullata:"b-g",confermata:"b-b",richiesta:"b-w"};
+  B.innerHTML=`<div class="sez" style="margin-top:0">Prenotazioni (${pr.length})</div>${pr.slice(0,15).map(p=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F2EFE8"><span>${itD(p.data)} ${esc(p.ora||"")} · ${p.persone||"?"} pers.</span><span class="bdg ${st[p.stato]||"b-g"}">${esc(p.stato||"")}</span></div>`).join("")||'<div class="muted">Nessuna</div>'}
+  <div class="sez">Coupon (${cp.length})</div>${cp.map(x=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F2EFE8"><span>${esc(x.titolo)}</span><span class="bdg ${x.stato==="usato"?"b-ok":"b-b"}">${x.stato==="usato"?"usato":"da usare"}</span></div>`).join("")||'<div class="muted">Nessuno</div>'}
+  <div class="sez">Attività</div>${ev.map(e=>`<div style="padding:5px 0" class="muted">${e.quando?.toDate?e.quando.toDate().toLocaleDateString("it-IT"):""} · ${esc(e.testo||e.tipo||"")}</div>`).join("")||'<div class="muted">Nessuna</div>'}`;
+ }
+}
+
+function modifica(c){
+ const n=!c;c=c||{nome:"",cognome:"",telefono:"",email:"",dataNascita:"",note:"",consensi:{}};
+ modal(n?"Nuovo cliente":"Modifica cliente",`<div class="grid g2"><div><label class="l">Nome *</label><input class="f" id="mN" value="${esc(c.nome)}"></div><div><label class="l">Cognome</label><input class="f" id="mC" value="${esc(c.cognome||"")}"></div></div>
+ <div class="grid g2"><div><label class="l">Cellulare *</label><input class="f" id="mT" value="${esc(c.telefono||"")}" ${n?"":"disabled"}></div><div><label class="l">Email</label><input class="f" id="mE" type="email" value="${esc(c.email||"")}"></div></div>
+ <div class="grid g2"><div><label class="l">Data di nascita</label><input class="f" id="mD" type="date" value="${esc(c.dataNascita||"")}"></div><div><label class="l">Provenienza</label><input class="f" id="mP" value="${esc(c.provenienza||"")}" placeholder="es. passaparola, instagram"></div></div>
+ <label class="l">Note di servizio (allergie, preferenze al tavolo)</label><textarea class="f" id="mO">${esc(c.note||"")}</textarea>
+ ${n?`<div class="note" style="margin-top:12px">Prima di salvare: hai dato al cliente l'informativa privacy (link <b>privacy.html</b> o cartello in sala)?</div><label style="display:flex;gap:8px;margin-top:10px"><input type="checkbox" id="mI"> Informativa data al cliente *</label><label style="display:flex;gap:8px;margin-top:6px"><input type="checkbox" id="mM"> Il cliente vuole ricevere offerte (marketing)</label><label style="display:flex;gap:8px;margin-top:6px"><input type="checkbox" id="mF"> Il cliente accetta offerte su misura (profilazione)</label>`:""}`,
+ async ov=>{const g=s=>ov.querySelector(s)?.value?.trim()||"";const nome=g("#mN");if(!nome){toast("Inserisci il nome");return false;}
+  const d={nome,cognome:g("#mC"),email:g("#mE").toLowerCase()||null,dataNascita:g("#mD")||null,provenienza:g("#mP")||null,note:g("#mO")};
+  if(d.dataNascita){const m=MESI[+d.dataNascita.slice(5,7)-1];d.tags=arrayUnion(m);}
+  if(n){const t=telNorm(g("#mT"));if(!t){toast("Cellulare non valido");return false;}if(!ov.querySelector("#mI").checked){toast("Serve l'informativa");return false;}
+   const id="t"+t,ex=await getDoc(doc(db,"clienti",id));if(ex.exists()){toast("Esiste già un cliente con questo numero");CF.cur=id;scheda(id);return;}
+   const mk=ov.querySelector("#mM").checked,pf=ov.querySelector("#mF").checked;
+   Object.assign(d,{telefono:"+"+t,presenze:0,puntiFidelity:0,dataRegistrazione:oggi(),origine:"galleon-club",consensi:{privacy:true,marketing:mk,profilazione:pf},consensiLog:[{data:oggi(),fonte:"inserito da staff",da:S.me.nome||"",marketing:mk,profilazione:pf,versione:"2026-11"}]});
+   if(!d.tags)d.tags=[];await setDoc(doc(db,"clienti",id),d);
+   await setDoc(doc(db,"indice","nuovi"),{nuovi:arrayUnion(`${id}|${nome} ${d.cognome}|+${t}`)},{merge:true}).catch(()=>{});IDX=null;CF.cur=id;}
+  else await updateDoc(doc(db,"clienti",c.id),d);
+  toast("Salvato");if(PAG==="clienti")P.clienti();});
+}
+
+async function datiInteressato(c){
+ const out={cliente:{...c}};delete out.cliente.id;
+ try{out.prenotazioni=(await getDocs(query(collection(db,"prenotazioni"),where("clienteId","==",c.id)))).docs.map(d=>({id:d.id,...d.data()}));}catch(e){out.prenotazioni=[];}
+ try{out.coupon=c.telefono?(await getDocs(query(collection(db,"coupon"),where("telefono","==",c.telefono)))).docs.map(d=>({id:d.id,...d.data()})):[];}catch(e){out.coupon=[];}
+ try{out.eventi=(await getDocs(collection(db,"clienti",c.id,"eventi"))).docs.map(d=>({id:d.id,...d.data()}));}catch(e){out.eventi=[];}
+ return out;
+}
+async function esportaInteressato(c){toast("Raccolgo i dati…");const o=await datiInteressato(c);
+ const rep=(k,v)=>v&&typeof v==="object"&&typeof v.toDate==="function"?v.toDate().toISOString():v;
+ scarica(`dati-${(c.nome||"cliente").replace(/\W+/g,"_")}-${oggi()}.json`,JSON.stringify({titolare:S.cfg.titolare||"The Galleon Pub & Pizzeria",esportatoIl:new Date().toISOString(),...o},rep,2),"application/json");
+ log("esportazione dati interessato",{cliente:c.id});}
+async function anonimizza(c,silenzioso){
+ if(!silenzioso&&!confirm(`Cancellare i dati personali di ${c.nome} ${c.cognome||""}?\n\nNome, telefono, email, note e tag vengono eliminati. Restano solo numeri anonimi per le statistiche. Non si può annullare.`))return false;
+ const b=writeBatch(db);
+ b.update(doc(db,"clienti",c.id),{nome:"Cliente",cognome:"anonimo",telefono:null,email:null,dataNascita:null,note:"",tags:[],provenienza:null,consensi:{privacy:false,marketing:false,profilazione:false},consensiLog:[],anonimizzato:true,anonimizzatoIl:oggi()});
+ try{(await getDocs(query(collection(db,"prenotazioni"),where("clienteId","==",c.id)))).docs.forEach(d=>b.update(d.ref,{nome:"Cliente anonimo",nomeSolo:"",cognomeSolo:"",telefono:"",email:null,note:""}));}catch(e){}
+ if(c.telefono)try{(await getDocs(query(collection(db,"coupon"),where("telefono","==",c.telefono)))).docs.forEach(d=>b.delete(d.ref));}catch(e){}
+ await b.commit();
+ try{const s=await getDocs(collection(db,"indice"));for(const d of s.docs){const v=d.data();if(v.r&&v.r.includes(c.id+"|"))await updateDoc(d.ref,{r:v.r.split("\n").filter(x=>!x.startsWith(c.id+"|")).join("\n")});if(v.nuovi?.some(x=>x.startsWith(c.id+"|")))await updateDoc(d.ref,{nuovi:v.nuovi.filter(x=>!x.startsWith(c.id+"|"))});}IDX=null;}catch(e){}
+ log("anonimizzazione cliente",{cliente:c.id});if(!silenzioso){toast("Dati cancellati");scheda(c.id,"consensi");}return true;
+}
+
+
+/* ---------- FIDELITY ---------- */
+const PREMI=()=>(S.cfg.premi||[{punti:100,nome:"Buono cena 10 €"},{punti:200,nome:"Buono cena 20 €"},{punti:300,nome:"Buono cena 30 €"}]).slice().sort((a,b)=>a.punti-b.punti);
+const PPE=()=>Number(S.cfg.punti_per_euro)||1;
+const snapTessera=(c,punti)=>{const P=PREMI(),nx=P.find(p=>p.punti>punti),disp=P.filter(p=>p.punti<=punti).pop();
+ return {nome:c.nome||"",punti,livello:punti>=500?"Gold":punti>=400?"Silver":"Membro",prossimoPunti:nx?nx.punti:null,prossimoPremio:nx?nx.nome:null,premioDisponibile:disp?disp.nome:null,regola:`${PPE()} punto per ogni euro speso`,aggiornato:serverTimestamp()};};
+const codTessera=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=crypto.getRandomValues(new Uint8Array(10));return [...b].map(x=>a[x%a.length]).join("");};
+const linkTessera=k=>new URL("tessera.html?c="+k,location.href.split("#")[0]).href;
+const msgTessera=(c,k)=>`Ciao ${c.nome||""}! ⚓ Ecco la tua nuova tessera fedeltà del The Galleon con i tuoi ${c.puntiFidelity||0} punti: ${linkTessera(k)}\nMostrala in cassa a ogni visita per accumulare punti. Salvala nella schermata Home del telefono!`;
+function aggiungiTessera(b,c){const k=codTessera();b.update(doc(db,"clienti",c.id),{tessera:k,tesseraIl:oggi(),iscrittoFidelity:true});b.set(doc(db,"tessere",k),snapTessera(c,c.puntiFidelity||0));if(c.tessera)b.delete(doc(db,"tessere",c.tessera));return k;}
+async function iscrittiTutti(){const out=[];let last=null;for(;;){const s=await getDocs(query(C(),where("iscrittoFidelity","==",true),orderBy("__name__"),...(last?[startAfter(last)]:[]),limit(1000)));s.docs.forEach(d=>out.push({id:d.id,...d.data()}));if(s.size<1000)break;last=s.docs[s.docs.length-1];}return out;}
+const qrLib=()=>window.qrcode?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc);});
+
+P.fidelity=async()=>{
+ const Q=query(C(),where("iscrittoFidelity","==",true)),minP=PREMI()[0]?.punti||100;
+ $("#main").innerHTML=`<div class="hd"><h1>Fidelity</h1><span class="sub">${PPE()} punto per ogni euro · premi da ${minP} punti</span><span class="sp"></span><a class="btn ghost" style="text-decoration:none" href="scanner.html" target="_blank">📷 Scanner sala</a></div>
+ <div class="grid g4" id="fK">${["Iscritti","Con tessera Galleon","Punti in circolo","Con premio da ritirare"].map(t=>`<div class="card kpi"><small>${t}</small><b>…</b></div>`).join("")}</div>
+ ${isAdmin()?`<div class="card" style="margin-top:14px"><b>Tessere personali con QR</b><div class="muted" style="margin:4px 0 12px">Le tessere di Pienissimo non valgono in Galleon Club. Ogni iscritto riceve una tessera nuova con il suo QR e i suoi punti già caricati: la apre dal telefono con un link e la mostra in cassa.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="fG">⚓ Crea le tessere mancanti</button><button class="btn ghost" id="fX">⬇ Elenco link da inviare</button><button class="btn ghost" id="fU">🔄 Aggiorna i saldi sulle tessere</button><label class="btn ghost" style="cursor:pointer">📥 Saldi aggiornati da Pienissimo (CSV)<input type="file" id="fI" accept=".csv" hidden></label></div><div id="fP" class="muted" style="margin-top:10px"></div></div>`:""}
+ <div class="sez">Classifica punti</div><div class="card" style="padding:4px 8px"><table><thead><tr><th>Cliente</th><th>Punti</th><th>Totale accumulato</th><th>Premio</th><th>Tessera</th></tr></thead><tbody id="fB"><tr><td colspan="5" class="muted">Caricamento…</td></tr></tbody></table></div>`;
+ const [n,nt,pc,np]=await Promise.all([cnt(Q),cnt(query(Q,where("tessera",">",""))),getAggregateFromServer(Q,{t:sum("puntiFidelity")}).then(r=>r.data().t).catch(()=>null),cnt(query(Q,where("puntiFidelity",">=",minP)))]);
+ $("#fK").innerHTML=[["Iscritti",n],["Con tessera Galleon",nt],["Punti in circolo",pc],["Con premio da ritirare",np]].map(([t,v],i)=>`<div class="card kpi" ${i===3?'id="fKp" style="cursor:pointer;border-color:var(--gold)"':""}><small>${t}${i===3?" →":""}</small><b>${v===null?"—":fmt(v)}</b></div>`).join("");$("#fKp").onclick=()=>{CF.f="premio";CF.q="";CF.pag=[];vai("clienti");};
+ try{const s=await getDocs(query(Q,orderBy("puntiFidelity","desc"),limit(50)));const P2=PREMI();
+  $("#fB").innerHTML=s.docs.map(d=>{const c=d.data(),pr=P2.filter(p=>p.punti<=(c.puntiFidelity||0)).pop();return `<tr class="cl" data-c="${d.id}"><td><b>${esc(c.nome)} ${esc(c.cognome||"")}</b><div class="muted">${esc(c.telefono||"")}</div></td><td><b>${fmt(c.puntiFidelity)}</b></td><td>${fmt(c.puntiTotali||0)}</td><td>${pr?`<span class="bdg b-ok">🎁 ${esc(pr.nome)}</span>`:"—"}</td><td>${c.tessera?'<span class="bdg b-b">✓ attiva</span>':'<span class="bdg b-g">da creare</span>'}</td></tr>`;}).join("")||`<tr><td colspan="5" class="muted">Nessun iscritto</td></tr>`;
+  $$("#fB [data-c]").forEach(r=>r.onclick=()=>{CF.cur=r.dataset.c;CF.q="";vai("clienti");});}catch(e){$("#fB").innerHTML=`<tr><td colspan="5">${idxLink(e)}</td></tr>`;}
+ if(!isAdmin())return;
+ const pr=t=>$("#fP").textContent=t;
+ $("#fG").onclick=async()=>{pr("Leggo gli iscritti…");const L=(await iscrittiTutti()).filter(c=>!c.tessera&&!c.anonimizzato);
+  if(!L.length){pr("Tutti gli iscritti hanno già la tessera ✓");return;}
+  const MAX=4000,lotto=L.slice(0,MAX);
+  if(!confirm(`Creo ${lotto.length} tessere${L.length>MAX?` (le altre ${L.length-MAX} domani: il piano gratuito di Firebase permette circa 20.000 scritture al giorno)`:""}. Procedo?`)){pr("");return;}
+  let b=writeBatch(db),k=0;for(const c of lotto){aggiungiTessera(b,c);if(++k%200===0){await b.commit();b=writeBatch(db);pr(`Create ${k}/${lotto.length}…`);}}await b.commit();
+  log("tessere fidelity create",{clienti:k});pr(`Fatto: ${k} tessere create. Ora scarica l'elenco dei link da inviare.`);toast("Tessere create");};
+ $("#fX").onclick=async()=>{pr("Preparo l'elenco…");const L=(await iscrittiTutti()).filter(c=>c.tessera&&c.telefono);
+  scarica(`tessere-fidelity-${oggi()}.csv`,csvTxt([["Nome","Cognome","Telefono","Punti","Link tessera","Messaggio WhatsApp","Consenso marketing"],...L.map(c=>[c.nome,c.cognome,c.telefono,c.puntiFidelity||0,linkTessera(c.tessera),msgTessera(c,c.tessera),c.consensi?.marketing?"sì":"no"])]));
+  log("export tessere fidelity",{righe:L.length});pr(`${L.length} tessere nel file. Il messaggio con il link è un avviso di servizio (riguarda punti già suoi): si può mandare anche a chi non ha il consenso marketing, purché non contenga offerte.`);};
+ $("#fI").onchange=async e=>{const file=e.target.files[0];if(!file)return;const t=(await file.text()).replace(/^\ufeff/,"");
+  const sep=(t.split("\n").find(r=>r.includes("Telefono"))||"").split(";").length>2?";":",";
+  const csvR=txt=>{const out=[];let r=[],c="",q=false;for(let i=0;i<txt.length;i++){const ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}else if(ch==='"')q=true;else if(ch===sep){r.push(c);c="";}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&txt[i+1]==="\n")i++;r.push(c);out.push(r);r=[];c="";}else c+=ch;}if(c||r.length){r.push(c);out.push(r);}return out;};
+  const R=csvR(t),hi=R.findIndex(r=>r.includes("Telefono")&&r.some(x=>/Saldo Punti|Punti/i.test(x)));if(hi<0){pr("File non riconosciuto: serve l'export dei saldi punti della fidelity di Pienissimo (colonne Nome, Telefono, Saldo Punti).");return;}
+  const H=R[hi],ix=k=>H.findIndex(x=>x.trim()===k),iT=ix("Telefono"),iS=H.findIndex(x=>/^Saldo Punti$|^Punti$/i.test(x.trim())),iA=ix("Tot. Punti Acquisiti"),iN=ix("Nome"),iC=ix("Cognome"),iE=ix("Email");
+  const rows=R.slice(hi+1).filter(r=>r[iT]);if(!confirm(`Aggiorno i punti di ${rows.length} iscritti con i saldi di Pienissimo?`))return;
+  let b=writeBatch(db),k=0,nuovi=0,agg=0,salt=0;
+  for(const r of rows){const tel=telNorm(r[iT]);if(!tel){salt++;continue;}const id="t"+tel,pt=parseInt(r[iS])||0,tot=iA>=0?parseInt(r[iA])||0:null;
+   const ex=await getDoc(doc(db,"clienti",id)).catch(()=>null);const d={puntiFidelity:pt,iscrittoFidelity:true,fidelityAgg:oggi()};if(tot!==null)d.puntiTotali=tot;
+   if(ex&&ex.exists()){const c={id,...ex.data()};b.set(doc(db,"clienti",id),d,{merge:true});if(c.tessera)b.set(doc(db,"tessere",c.tessera),snapTessera(c,pt));agg++;}
+   else{const em=iE>=0&&!(r[iE]||"").includes("*")?(r[iE]||"").toLowerCase()||null:null;b.set(doc(db,"clienti",id),{...d,nome:r[iN]||"",cognome:iC>=0?r[iC]||"":"",email:em,telefono:"+"+tel,presenze:0,dataRegistrazione:oggi(),origine:"pienissimo fidelity",consensi:{privacy:true},tags:[]});
+    setDoc(doc(db,"indice","nuovi"),{nuovi:arrayUnion(`${id}|${r[iN]||""} ${iC>=0?r[iC]||"":""}|+${tel}`)},{merge:true}).catch(()=>{});nuovi++;}
+   if(++k%150===0){await b.commit();b=writeBatch(db);pr(`${k}/${rows.length}…`);}}
+  await b.commit();IDX=null;log("saldi fidelity aggiornati da Pienissimo",{righe:k});pr(`Fatto: ${agg} saldi aggiornati, ${nuovi} nuovi iscritti${salt?`, ${salt} senza telefono saltati`:""}.`);toast("Saldi aggiornati");setTimeout(()=>P.fidelity(),1500);};
+ $("#fU").onclick=async()=>{pr("Aggiorno…");const L=(await iscrittiTutti()).filter(c=>c.tessera);let b=writeBatch(db),k=0;for(const c of L){b.set(doc(db,"tessere",c.tessera),snapTessera(c,c.puntiFidelity||0));if(++k%400===0){await b.commit();b=writeBatch(db);pr(`${k}/${L.length}…`);}}await b.commit();pr(`Saldi aggiornati su ${k} tessere ✓`);};
+};
+
+async function boxFidelity(c){
+ const el=$("#sF");if(!el)return;const pt=c.puntiFidelity||0,P2=PREMI(),nx=P2.find(p=>p.punti>pt),disp=P2.filter(p=>p.punti<=pt).pop();
+ let qr="";if(c.tessera){try{await qrLib();const q=qrcode(0,"M");q.addData("GCARD:"+c.tessera);q.make();qr=q.createImgTag(3,4);}catch(e){}}
+ el.innerHTML=`<div class="card" style="background:linear-gradient(140deg,#1C3152,#0F1B2D);color:#fff;border:0;margin-top:14px"><div style="display:flex;gap:14px;align-items:center"><div style="flex:1"><small style="color:#9FB0C8">Fidelity${c.iscrittoFidelity?"":" · non iscritto"}</small><div style="font-size:30px;font-weight:800;color:var(--gold)">${fmt(pt)} <span style="font-size:16px;color:#C9D4E4">punti</span></div><div style="font-size:16px;color:#C9D4E4">${disp?"🎁 Premio disponibile: "+esc(disp.nome):nx?`Mancano ${nx.punti-pt} punti per: ${esc(nx.nome)}`:""}</div></div>${qr?`<div style="background:#fff;border-radius:10px;padding:4px">${qr}</div>`:""}</div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${c.tessera?`<button class="btn gold sm" id="tW">💬 Invia tessera</button><button class="btn ghost sm" id="tC">🔗 Copia link</button><button class="btn ghost sm" id="tR">↻ Nuova tessera</button>`:`<button class="btn gold sm" id="tN">⚓ Crea tessera</button>`}<button class="btn ghost sm" id="tP">± Punti</button></div></div>`;
+ const crea=async()=>{const b=writeBatch(db);aggiungiTessera(b,c);await b.commit();log("tessera fidelity "+(c.tessera?"sostituita":"creata"),{cliente:c.id});toast(c.tessera?"Nuova tessera: la vecchia non vale più":"Tessera creata");scheda(c.id);};
+ if(c.tessera){$("#tW").onclick=()=>window.open(`https://wa.me/${telNorm(c.telefono)}?text=${encodeURIComponent(msgTessera(c,c.tessera))}`,"_blank");$("#tC").onclick=()=>{navigator.clipboard?.writeText(linkTessera(c.tessera));toast("Link copiato");};$("#tR").onclick=()=>{if(confirm("Creare una tessera nuova? Quella vecchia smette di funzionare (usalo se il cliente l'ha persa o condivisa)."))crea();};}
+ else $("#tN").onclick=crea;
+ $("#tP").onclick=()=>modal("Punti di "+c.nome,`<label class="l">Punti da aggiungere (negativo per togliere)</label><input class="f" id="mp" type="number"><label class="l">Motivo</label><input class="f" id="mm" value="Correzione manuale">`,async ov=>{const v=parseInt(ov.querySelector("#mp").value);if(!v)return false;const nuovo=Math.max(0,pt+v),b=writeBatch(db);
+  b.update(doc(db,"clienti",c.id),{puntiFidelity:nuovo,iscrittoFidelity:true,...(v>0?{puntiTotali:(c.puntiTotali||0)+v}:{})});b.set(doc(collection(db,"clienti",c.id,"eventi")),{tipo:"fidelity",testo:`${ov.querySelector("#mm").value} · saldo ${nuovo}`,punti:v,quando:serverTimestamp(),da:S.me.nome||""});
+  if(c.tessera)b.set(doc(db,"tessere",c.tessera),snapTessera(c,nuovo));await b.commit();toast("Punti aggiornati");scheda(c.id);});
+}
+
+/* ---------- SEGMENTI ---------- */
+const segQuery=s=>{const w=[];if(s.mkt==="si")w.push(where("consensi.marketing","==",true));if(s.prof==="si")w.push(where("consensi.profilazione","==",true));
+ if(s.tag)w.push(where("tags","array-contains",s.tag));if(s.prov)w.push(where("provenienza","==",s.prov));
+ if(s.att==="attivi")w.push(where("ultimaPresenza",">=",fa(s.gg||RET.inattivoGg)));if(s.att==="inattivi")w.push(where("ultimaPresenza","<",fa(s.gg||RET.inattivoGg)));if(s.att==="mai")w.push(where("presenze","==",0));if(s.att==="fedeli")w.push(where("presenze",">=",Number(s.vis)||5));
+ return query(C(),...w);};
+const segDesc=s=>[s.mkt==="si"?"consenso marketing":"",s.prof==="si"?"consenso profilazione":"",s.tag?"tag “"+s.tag+"”":"",s.prov?"provenienza "+s.prov:"",s.att==="attivi"?`venuti negli ultimi ${s.gg} gg`:s.att==="inattivi"?`non vengono da ${s.gg} gg`:s.att==="mai"?"mai venuti":s.att==="fedeli"?`almeno ${s.vis} visite`:""].filter(Boolean).join(" · ")||"tutti i clienti";
+P.segmenti=async()=>{
+ const s=await getDocs(collection(db,"segmenti")).catch(()=>null);const L=s?s.docs.map(d=>({id:d.id,...d.data()})):[];
+ const PRONTI=[{nome:"Da riconquistare",mkt:"si",att:"inattivi",gg:90},{nome:"Clienti fedeli",mkt:"si",att:"fedeli",vis:5},{nome:"Compleanno questo mese",mkt:"si",tag:MESI[new Date().getMonth()]},{nome:"Contatti mai venuti",mkt:"si",att:"mai"},{nome:"Hanno usato una promo",mkt:"si",tag:"Promo usata"}];
+ $("#main").innerHTML=`<div class="hd"><h1>Segmenti</h1><span class="sub">gruppi di clienti a cui mandare le promo</span><span class="sp"></span>${isAdmin()?`<button class="btn gold" id="sgN">+ Nuovo segmento</button>`:""}</div>
+ <div class="grid g3" id="sgL">${[...L,...PRONTI.filter(p=>!L.some(x=>x.nome===p.nome)).map(p=>({...p,pronto:true}))].map((x,i)=>`<div class="card" data-i="${i}"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:18px">${esc(x.nome)}</b>${x.pronto?'<span class="bdg b-g">suggerito</span>':""}</div><div class="muted" style="margin:6px 0 10px">${esc(segDesc(x))}</div><div style="font-size:26px;font-weight:800" data-n>…</div><div class="muted">clienti</div>
+ <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">${isAdmin()?`<button class="btn ghost sm" data-e>✎</button><button class="btn ghost sm" data-x>⬇ CSV</button>`:""}<button class="btn sm" data-p>🎟️ Crea promo</button></div></div>`).join("")}</div>`;
+ const ALL=[...L,...PRONTI.filter(p=>!L.some(x=>x.nome===p.nome)).map(p=>({...p,pronto:true}))];
+ $$("#sgL [data-i]").forEach(el=>{const x=ALL[+el.dataset.i];cnt(segQuery(x)).then(n=>el.querySelector("[data-n]").innerHTML=n===null?`<span style="font-size:15px;font-weight:600">serve un indice: apri “CSV” per crearlo</span>`:fmt(n));
+  el.querySelector("[data-p]").onclick=()=>{sessionStorage.setItem("segPromo",JSON.stringify(x));location.hash="promo";};
+  if(isAdmin()){el.querySelector("[data-e]").onclick=()=>editSeg(x);el.querySelector("[data-x]").onclick=async()=>{try{toast("Preparo il file…");const s=await getDocs(query(segQuery(x),limit(25000)));scarica(`segmento-${x.nome.replace(/\W+/g,"_")}.csv`,csvTxt([["Nome","Cognome","Telefono","Email","Visite","Ultima visita"],...s.docs.map(d=>{const c=d.data();return[c.nome,c.cognome,c.telefono,c.email,c.presenze||0,c.ultimaPresenza||""];})]));log("export segmento",{segmento:x.nome,righe:s.size});}catch(e){modal("Indice mancante",`<div>${idxLink(e)}</div>`);}};}
+ });
+ if($("#sgN"))$("#sgN").onclick=()=>editSeg(null);
+};
+function editSeg(x){x=x||{nome:"",mkt:"si",prof:"",tag:"",prov:"",att:"",gg:RET.inattivoGg,vis:5};
+ const ov=modal(x.id?"Modifica segmento":"Nuovo segmento",`<label class="l">Nome</label><input class="f" id="gN" value="${esc(x.pronto?"":x.nome)}" placeholder="${esc(x.nome||"es. Famiglie del weekend")}">
+ <div class="grid g2"><div><label class="l">Consenso marketing</label><select class="f" id="gM"><option value="si" ${x.mkt==="si"?"selected":""}>Solo chi ha dato il consenso</option><option value="" ${x.mkt!=="si"?"selected":""}>Tutti (solo per analisi, non per invii)</option></select></div><div><label class="l">Profilazione</label><select class="f" id="gF"><option value="">Indifferente</option><option value="si" ${x.prof==="si"?"selected":""}>Solo con consenso profilazione</option></select></div></div>
+ <div class="grid g2"><div><label class="l">Frequenza</label><select class="f" id="gA">${[["","Indifferente"],["attivi","Attivi negli ultimi N giorni"],["inattivi","Inattivi da N giorni"],["mai","Mai venuti"],["fedeli","Almeno N visite"]].map(([k,t])=>`<option value="${k}" ${x.att===k?"selected":""}>${t}</option>`).join("")}</select></div><div><label class="l">N</label><input class="f" id="gG" type="number" min="1" value="${esc(x.att==="fedeli"?x.vis:x.gg)}"></div></div>
+ <div class="grid g2"><div><label class="l">Con il tag</label><input class="f" id="gT" value="${esc(x.tag||"")}" placeholder="es. VIP, dicembre, Promo usata"></div><div><label class="l">Provenienza</label><input class="f" id="gP" value="${esc(x.prov||"")}" placeholder="es. instagram"></div></div>
+ <div class="card" style="margin-top:14px;background:#FAF8F3"><b id="gC">…</b><div class="muted" id="gD"></div></div>
+ <div class="muted" style="margin-top:8px">Si può scegliere un solo tag per segmento (limite del database).</div>${x.id?`<button class="btn red sm" style="margin-top:12px" id="gX">Elimina segmento</button>`:""}`,
+ async ov=>{const v=leggi(ov);if(!v.nome){toast("Dai un nome");return false;}const d={...v,modificatoIl:oggi()};if(x.id)await setDoc(doc(db,"segmenti",x.id),d);else await addDoc(collection(db,"segmenti"),d);toast("Segmento salvato");P.segmenti();});
+ const leggi=ov=>{const g=s=>ov.querySelector(s).value.trim(),a=g("#gA"),n=Number(g("#gG"))||null;return{nome:g("#gN")||(x.pronto?x.nome:""),mkt:g("#gM"),prof:g("#gF"),att:a,gg:a==="fedeli"?null:n,vis:a==="fedeli"?n:null,tag:g("#gT"),prov:g("#gP")};};
+ const ricalc=async()=>{const v=leggi(ov);ov.querySelector("#gD").textContent=segDesc(v);const n=await cnt(segQuery(v));ov.querySelector("#gC").textContent=n===null?"Questa combinazione richiede un indice: salva e premi CSV per crearlo.":`${fmt(n)} clienti nel segmento`;};
+ ov.querySelectorAll("input,select").forEach(i=>i.onchange=ricalc);ricalc();
+ if(x.id)ov.querySelector("#gX").onclick=async()=>{if(!confirm("Eliminare il segmento?"))return;await deleteDoc(doc(db,"segmenti",x.id));ov.remove();P.segmenti();};
+}
+
+/* ---------- PROMOZIONI ---------- */
+const linkPromo=(id,c)=>{const u=new URL("promo.html",location.href.split("#")[0]);u.searchParams.set("p",id);if(c){u.searchParams.set("n",c.nome||"");u.searchParams.set("t",telNorm(c.telefono));u.searchParams.set("f","invio");}return u.href;};
+P.promo=async()=>{
+ const s=await getDocs(collection(db,"promo")).catch(()=>null);const L=(s?s.docs.map(d=>({id:d.id,...d.data()})):[]).sort((a,b)=>String(b.creata||"").localeCompare(String(a.creata||"")));
+ const stato=p=>p.attiva===false?["disattivata","b-g"]:p.al&&p.al<oggi()?["scaduta","b-g"]:p.dal&&p.dal>oggi()?["programmata","b-w"]:["attiva","b-ok"];
+ $("#main").innerHTML=`<div class="hd"><h1>Promozioni</h1><span class="sub">link → QR personale → scansione in sala</span><span class="sp"></span><a class="btn ghost" style="text-decoration:none" href="scanner.html" target="_blank">📷 Scanner sala</a>${isAdmin()?`<button class="btn gold" id="pN">+ Nuova promo</button>`:""}</div>
+ <div class="card" style="padding:4px 8px"><table><thead><tr><th>Promo</th><th>Periodo</th><th>Stato</th><th>Scaricati</th><th>Usati</th><th>Ritorno</th><th>Incasso</th></tr></thead><tbody>${L.map(p=>{const [t,c]=stato(p);return `<tr class="cl" data-p="${p.id}"><td><b>${esc(p.titolo)}</b><div class="muted">${esc(p.gruppoNome||p.segmento||"")}</div></td><td>${itD(p.dal)} → ${itD(p.al)}</td><td><span class="bdg ${c}">${t}</span></td><td data-s="sc">…</td><td data-s="us">…</td><td data-s="rt">…</td><td data-s="in">…</td></tr>`;}).join("")||`<tr><td colspan="7" class="muted">Nessuna promozione</td></tr>`}</tbody></table></div>`;
+ $$("[data-p]").forEach(async r=>{const id=r.dataset.p,q=w=>query(collection(db,"coupon"),where("promoId","==",id),...w);const [sc,us]=await Promise.all([cnt(q([])),cnt(q([where("stato","==","usato")]))]);let inc=null;try{inc=(await getAggregateFromServer(q([where("stato","==","usato")]),{t:sum("spesa")})).data().t;}catch(e){}
+  const pr0=L.find(x=>x.id===id);r.querySelector('[data-s="sc"]').innerHTML=fmt(sc)+(pr0?.maxCoupon?`<span class="muted"> / ${fmt(pr0.maxCoupon)}</span>${sc>=pr0.maxCoupon?' <span class="bdg b-ko">esaurita</span>':""}`:"");r.querySelector('[data-s="us"]').textContent=fmt(us);r.querySelector('[data-s="rt"]').textContent=(sc?Math.round(us/sc*100):0)+"%";r.querySelector('[data-s="in"]').textContent=inc?fmt(Math.round(inc))+" €":"—";
+  r.onclick=()=>edPromo(L.find(x=>x.id===id));
+  if(isAdmin()){const pr=L.find(x=>x.id===id);daAvvisare(pr).then(({prima,dopo})=>{const n=prima.length+dopo.length;if(n)r.querySelector("td").insertAdjacentHTML("beforeend",`<div><span class="bdg b-w">📣 ${n} da avvisare</span></div>`);}).catch(()=>{});}});
+ if($("#pN"))$("#pN").onclick=()=>edPromo(null);
+ const sp=sessionStorage.getItem("segPromo");if(sp&&isAdmin()){sessionStorage.removeItem("segPromo");edPromo(null,JSON.parse(sp));}
+};
+let IMG=null;
+function comprimi(file){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=Math.min(1080,im.width),H=Math.round(im.height*W/im.width),c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(im,0,0,W,H);
+ let q=.8,u=c.toDataURL("image/jpeg",q);while(u.length>650000&&q>.35){q-=.1;u=c.toDataURL("image/jpeg",q);}if(u.length>900000)return ko(new Error("troppo grande"));ok(u);};im.onerror=ko;im.src=r.result;};r.onerror=ko;r.readAsDataURL(file);});}
+function edPromo(p,seg){
+ const ro=!isAdmin(),GG=["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
+ p=p||{titolo:"",descrizione:"",testo:"Ciao @@nome@@! 🎉 Solo per te: … Ritira il coupon 👉 @@link@@",dal:oggi(),al:addG(oggi(),14),giorni:[0,1,2,3,4,5,6],minPersone:1,giorniValidita:null,attiva:true,seg:seg||{nome:"Tutti con consenso marketing",mkt:"si"}};
+ const sg=p.seg||{nome:p.gruppoNome||"Tutti con consenso marketing",mkt:"si",tag:p.gruppo==="tag"?p.tag:""};
+ const ov=modal(p.id?(ro?p.titolo:"Modifica promo"):"Nuova promo",`<fieldset style="border:0;padding:0;margin:0" ${ro?"disabled":""}>
+ <label class="l">Titolo (lo vede il cliente)</label><input class="f" id="pT" maxlength="80" value="${esc(p.titolo)}" placeholder="es. Bombardino 2x1 del martedì">
+ <label class="l">Descrizione per il cliente</label><textarea class="f" id="pD" style="min-height:64px">${esc(p.descrizione||"")}</textarea>
+ <div class="grid g3"><div><label class="l">Dal</label><input class="f" type="date" id="pDa" value="${esc(p.dal||"")}"></div><div><label class="l">Al</label><input class="f" type="date" id="pAl" value="${esc(p.al||"")}"></div><div><label class="l">Coupon massimi da distribuire</label><input class="f" type="number" min="1" id="pM" value="${esc(p.maxCoupon||"")}" placeholder="senza limite"></div></div>
+ <label class="l">Giorni validi</label><div class="chips" style="margin:0">${[1,2,3,4,5,6,0].map(g=>`<label class="chip"><input type="checkbox" data-g="${g}" ${(p.giorni||[]).includes(g)?"checked":""}> ${GG[g]}</label>`).join("")}</div>
+ <div class="grid g2"><div><label class="l">Scade N giorni dopo il download</label><input class="f" type="number" min="1" id="pV" value="${esc(p.giorniValidita||"")}"></div><div><label class="l">Stato</label><select class="f" id="pS"><option value="1">Attiva</option><option value="0" ${p.attiva===false?"selected":""}>Disattivata</option></select></div></div>
+ <div class="sez">📱 Pagina che vede il cliente</div>
+ <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div id="pImgV" style="width:160px;height:110px;border-radius:12px;background:#F1F1EE center/cover no-repeat;${p.img?`background-image:url('${p.img}')`:""};display:grid;place-items:center;color:var(--mute);font-size:13px">${p.img?"":"nessuna immagine"}</div>
+  <div><label class="btn ghost sm" style="cursor:pointer;display:inline-block">🖼 Carica immagine<input type="file" id="pImg" accept="image/*" hidden></label> <button type="button" class="btn ghost sm" id="pImgX">Togli</button><div class="muted" style="margin-top:6px">JPG o PNG, verticale o quadrata. La ridimensiono io.</div></div></div>
+ <div class="grid g2"><div><label class="l">Scritta sopra il titolo</label><input class="f" id="gE" value="${esc(p.pagina?.etichetta||"PROMO RISERVATA")}"></div><div><label class="l">Invito sopra il modulo</label><input class="f" id="gI" value="${esc(p.pagina?.invito||"Compila e ricevi la tua promo")}"></div></div>
+ <div class="grid g3">${[["cognome","Cognome"],["email","Email"],["nascita","Data di nascita"]].map(([k,t])=>{const v=p.pagina?.campi?.[k]||(k==="email"?"facoltativo":"no");return `<div><label class="l">${t}</label><select class="f" data-cp="${k}">${[["no","Non chiedere"],["facoltativo","Facoltativo"],["obbligatorio","Obbligatorio"]].map(([o,n])=>`<option value="${o}" ${v===o?"selected":""}>${n}</option>`).join("")}</select></div>`;}).join("")}</div>
+ <div class="grid g2"><div><label class="l">Testo del pulsante</label><input class="f" id="gB" value="${esc(p.pagina?.pulsante||"Scarica la promo")}"></div><div><label class="l">Colore del pulsante</label><input class="f" type="color" id="gK" value="${esc(p.pagina?.colore||"#1F9D63")}" style="height:50px;padding:4px"></div></div>
+ <label class="l">Consenso marketing (testo)</label><input class="f" id="gM" value="${esc(p.pagina?.testoMarketing||"Voglio ricevere offerte e novità del The Galleon via WhatsApp, SMS o email (facoltativo).")}">
+ <label style="display:flex;gap:10px;align-items:center;margin-top:10px"><input type="checkbox" id="gPf" ${p.pagina?.chiediProfilazione!==false?"checked":""}> Chiedi anche il consenso alla profilazione</label>
+ <label class="l">Messaggio dopo la compilazione (sulla pagina)</label><textarea class="f" id="gC" style="min-height:60px">${esc(p.pagina?.conferma||"Fatto @@nome@@! La promo è tua 🎉\nMostra questo QR al personale quando vieni al The Galleon.")}</textarea>
+ <label class="l">Messaggio che riceve su WhatsApp / email</label><textarea class="f" id="gW" style="min-height:70px">${esc(p.pagina?.messaggio||"Ciao @@nome@@! 🎉 Ecco la tua promo “@@titolo@@” del The Galleon, valida fino al @@scadenza@@. Mostra il QR in cassa: @@link@@ (codice @@codice@@)")}</textarea>
+ <div class="grid g2"><div><label class="l">Oggetto email</label><input class="f" id="gO" value="${esc(p.pagina?.oggetto||"La tua promo @@titolo@@")}"></div><div style="display:flex;align-items:flex-end"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="gPr" ${p.pagina?.prenota!==false?"checked":""}> Mostra "Prenota il tavolo"</label></div></div>
+ <div class="muted">Puoi usare @@nome@@, @@cognome@@, @@titolo@@, @@scadenza@@, @@link@@, @@codice@@.</div>
+ <div class="sez">Destinatari e messaggio</div><div class="card" style="background:#FAF8F3;padding:12px"><b>${esc(sg.nome)}</b><div class="muted">${esc(segDesc(sg))}</div><div id="pC" style="margin-top:4px;font-weight:700">…</div></div>
+ <label class="l">Messaggio (scrivi @@nome@@ e @@link@@ dove vuoi il nome e il link)</label><textarea class="f" id="pX">${esc(p.testo||"")}</textarea>
+ <div class="sez">⏰ Avvisi automatici sul coupon</div>
+ <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="aP" ${p.avvisoPrima?.attivo?"checked":""}> Avvisa il cliente <input class="f" type="number" min="1" max="30" id="aG" value="${esc(p.avvisoPrima?.giorni||3)}" style="width:80px"> giorni prima della scadenza, se non l'ha ancora usato</label>
+ <textarea class="f" id="aT" style="min-height:64px;margin-top:6px">${esc(p.avvisoPrima?.testo||"Ciao @@nome@@! ⏰ Il tuo coupon “@@titolo@@” scade il @@scadenza@@: ti aspettiamo al The Galleon! Mostra il QR in cassa 👉 @@link@@")}</textarea>
+ <label style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="aD" ${p.avvisoDopo?.attivo?"checked":""}> Messaggio dopo la scadenza, se il coupon non è stato usato</label>
+ <textarea class="f" id="aU" style="min-height:64px;margin-top:6px">${esc(p.avvisoDopo?.testo||"Ciao @@nome@@, il tuo coupon “@@titolo@@” è scaduto il @@scadenza@@ 😔 Ci manchi! Vieni a trovarci, ti aspettiamo al The Galleon.")}</textarea>
+ <label class="l">Oggetto dell'email</label><input class="f" id="aO" value="${esc(p.avvisoOggetto||"Il tuo coupon @@titolo@@ del The Galleon")}">
+ <div class="muted">Gli avvisi partono su <b>WhatsApp</b> e, se il cliente ha l'email, anche per <b>email</b>. Scrivi <b>@@nome@@</b>, <b>@@cognome@@</b>, <b>@@titolo@@</b>, <b>@@scadenza@@</b>, <b>@@link@@</b> dove vuoi i dati del cliente. Il messaggio dopo la scadenza parte solo a chi ha dato il consenso marketing.</div></fieldset>
+ ${p.id&&!ro?`<div class="sez">📣 Da avvisare oggi</div><div id="aL" class="muted">Calcolo…</div>`:""}
+ ${p.id?`<label class="l">Link pubblico della promo</label><div style="display:flex;gap:8px"><input class="f" readonly value="${esc(linkPromo(p.id))}"><button class="btn ghost sm" id="pL">Copia</button><a class="btn ghost sm" style="text-decoration:none" target="_blank" href="${esc(linkPromo(p.id))}">👁 Anteprima</a></div>`:""}
+ ${p.id&&!ro?`<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn ghost sm" id="pE">⬇ Elenco con link personali</button><button class="btn red sm" id="pR">Elimina</button></div><div class="muted" style="margin-top:6px">L'invio automatico via WhatsApp/email arriva con il prossimo modulo; intanto l'elenco contiene il messaggio già personalizzato per ogni cliente.</div>`:""}`,
+ ro?null:async ov=>{const g=s=>ov.querySelector(s).value.trim();const d={titolo:g("#pT"),descrizione:g("#pD"),testo:ov.querySelector("#pX").value,dal:g("#pDa"),al:g("#pAl"),maxCoupon:+g("#pM")>0?Math.floor(+g("#pM")):null,minPersone:1,giorniValidita:+g("#pV")||null,giorni:[...ov.querySelectorAll("[data-g]")].filter(x=>x.checked).map(x=>+x.dataset.g),attiva:g("#pS")==="1",seg:sg,avvisoPrima:{attivo:ov.querySelector("#aP").checked,giorni:Math.max(1,+g("#aG")||3),testo:ov.querySelector("#aT").value},avvisoDopo:{attivo:ov.querySelector("#aD").checked,testo:ov.querySelector("#aU").value},avvisoOggetto:ov.querySelector("#aO").value,img:IMG,pagina:{etichetta:g("#gE"),invito:g("#gI"),campi:Object.fromEntries([...ov.querySelectorAll("[data-cp]")].map(x=>[x.dataset.cp,x.value])),pulsante:g("#gB")||"Scarica la promo",colore:ov.querySelector("#gK").value,testoMarketing:g("#gM"),chiediProfilazione:ov.querySelector("#gPf").checked,conferma:ov.querySelector("#gC").value,messaggio:ov.querySelector("#gW").value,oggetto:g("#gO"),prenota:ov.querySelector("#gPr").checked},gruppoNome:sg.nome,creata:p.creata||oggi(),modificataDa:S.me.nome||""};
+  if(!d.titolo||!d.al||!d.giorni.length){toast("Servono titolo, data di fine e almeno un giorno");return false;}
+  if(p.id)await setDoc(doc(db,"promo",p.id),d,{merge:true});else await addDoc(collection(db,"promo"),d);toast("Promo salvata");P.promo();});
+ IMG=p.img||null;
+ if(!ro){ov.querySelector("#pImg").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{IMG=await comprimi(f);const v=ov.querySelector("#pImgV");v.style.backgroundImage=`url('${IMG}')`;v.textContent="";toast("Immagine pronta: salva la promo");}catch(x){toast("Immagine non valida");}};
+  ov.querySelector("#pImgX").onclick=()=>{IMG=null;const v=ov.querySelector("#pImgV");v.style.backgroundImage="";v.textContent="nessuna immagine";};}
+ cnt(segQuery(sg)).then(n=>ov.querySelector("#pC").textContent=n===null?"Serve un indice: esporta il segmento per crearlo":`${fmt(n)} clienti`);
+ if(p.id)ov.querySelector("#pL").onclick=()=>{navigator.clipboard?.writeText(linkPromo(p.id));toast("Link copiato");};
+ if(p.id&&!ro)avvisiPromo(p,ov);
+ if(p.id&&!ro){ov.querySelector("#pE").onclick=async()=>{const s=await getDocs(query(segQuery({...sg,mkt:"si"}),limit(25000)));scarica(`promo-${p.id}.csv`,csvTxt([["Nome","Cognome","Telefono","Email","Link","Messaggio"],...s.docs.map(d=>{const c=d.data(),lk=linkPromo(p.id,c);return[c.nome,c.cognome,c.telefono,c.email,lk,riempi(p.testo,{nome:c.nome||"",cognome:c.cognome||"",link:lk})];})]));log("export promo",{promo:p.titolo,righe:s.size});};
+  ov.querySelector("#pR").onclick=async()=>{if(!confirm("Eliminare la promo? I coupon già scaricati non varranno più."))return;await deleteDoc(doc(db,"promo",p.id));ov.remove();P.promo();};}
+}
+
+
+/* ---------- avvisi coupon: prima e dopo la scadenza ---------- */
+const couponLink=c=>{const u=new URL("promo.html",location.href.split("#")[0]);u.searchParams.set("p",c.promoId);u.searchParams.set("n",c.nome||"");u.searchParams.set("t",telNorm(c.telefono));return u.href;};
+const testoAvviso=(t,c)=>riempi(t,{nome:c.nome||"",cognome:"",titolo:c.titolo||"",scadenza:itD(c.scadenza),link:couponLink(c)});
+async function daAvvisare(p){
+ const ap=p.avvisoPrima||{},ad=p.avvisoDopo||{};if(!ap.attivo&&!ad.attivo)return {prima:[],dopo:[]};
+ const [cs,av]=await Promise.all([getDocs(query(collection(db,"coupon"),where("promoId","==",p.id),where("stato","==","emesso"))),getDocs(query(collection(db,"avvisiPromo"),where("promoId","==",p.id))).catch(()=>({docs:[]}))]);
+ const fatti=new Set(av.docs.map(d=>d.id)),o=oggi(),lim=addG(o,ap.giorni||3),L=cs.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.scadenza);
+ const prima=ap.attivo?L.filter(c=>c.scadenza>=o&&c.scadenza<=lim&&!fatti.has(c.id+"_prima")):[];
+ let dopo=[];if(ad.attivo){const sc=L.filter(c=>c.scadenza<o&&!fatti.has(c.id+"_dopo"));
+  const cons=await Promise.all(sc.map(c=>getDoc(doc(db,"clienti","t"+telNorm(c.telefono))).then(d=>d.exists()&&d.data().consensi?.marketing).catch(()=>!!c.consensi?.marketing)));
+  dopo=sc.filter((c,i)=>cons[i]||c.consensi?.marketing);}
+ return {prima,dopo};
+}
+async function avvisiPromo(p,ov){
+ const box=ov.querySelector("#aL");if(!box)return;
+ const draw=async()=>{const {prima,dopo}=await daAvvisare(p);
+  if(!(p.avvisoPrima?.attivo||p.avvisoDopo?.attivo)){box.innerHTML="Attiva gli avvisi qui sopra e salva la promo.";return;}
+  const riga=(c,tipo)=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #F0F0EC"><span style="flex:1;color:var(--txt)"><b>${esc(c.nome)}</b> · ${esc(c.telefono)}<br><span class="muted">${tipo==="prima"?"scade":"scaduto"} il ${itD(c.scadenza)}</span></span><button class="btn ok sm" data-av="${c.id}" data-tp="${tipo}" data-ch="wa">💬 WhatsApp</button>${c.email?`<button class="btn ghost sm" data-av="${c.id}" data-tp="${tipo}" data-ch="mail">✉️ Email</button>`:""}</div>`;
+  box.innerHTML=`<div style="color:var(--txt)"><b>Prima della scadenza:</b> ${prima.length} clienti</div>${prima.map(c=>riga(c,"prima")).join("")}
+   <div style="color:var(--txt);margin-top:12px"><b>Dopo la scadenza (non usato, con consenso):</b> ${dopo.length} clienti</div>${dopo.map(c=>riga(c,"dopo")).join("")}
+   ${prima.length+dopo.length?`<button class="btn ghost sm" style="margin-top:10px" id="aCsv">⬇ Elenco con messaggi (per invio di massa)</button>`:""}
+   <div class="muted" style="margin-top:8px">“WhatsApp” ed “Email” aprono il messaggio già scritto e segnano il cliente come avvisato. Quando collegheremo WhatsApp API e il servizio email partiranno da soli.</div>`;
+  const tutti=[...prima.map(c=>[c,"prima"]),...dopo.map(c=>[c,"dopo"])];
+  box.querySelectorAll("[data-av]").forEach(b=>b.onclick=async()=>{const [c,tp]=tutti.find(([x,t])=>x.id===b.dataset.av&&t===b.dataset.tp);
+   const txt=testoAvviso(tp==="prima"?p.avvisoPrima.testo:p.avvisoDopo.testo,c),ch=b.dataset.ch;
+   if(ch==="mail")location.href=`mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent(testoAvviso(p.avvisoOggetto||"Il tuo coupon @@titolo@@",c))}&body=${encodeURIComponent(txt)}`;
+   else window.open(`https://wa.me/${telNorm(c.telefono)}?text=${encodeURIComponent(txt)}`,"_blank");
+   await setDoc(doc(db,"avvisiPromo",c.id+"_"+tp),{promoId:p.id,couponId:c.id,tipo:tp,canali:arrayUnion(ch),il:serverTimestamp(),da:S.me.nome||""},{merge:true});b.textContent="✓ "+(ch==="mail"?"Email":"WhatsApp");b.disabled=true;});
+  if(box.querySelector("#aCsv"))box.querySelector("#aCsv").onclick=async()=>{scarica(`avvisi-${p.id}-${oggi()}.csv`,csvTxt([["Tipo","Nome","Telefono","Email","Scadenza","Oggetto email","Messaggio"],...tutti.map(([c,t])=>[t==="prima"?"promemoria":"dopo scadenza",c.nome,c.telefono,c.email||"",itD(c.scadenza),testoAvviso(p.avvisoOggetto||"Il tuo coupon @@titolo@@",c),testoAvviso(t==="prima"?p.avvisoPrima.testo:p.avvisoDopo.testo,c)])]));
+   if(confirm("Segno tutti questi clienti come avvisati?")){const b=writeBatch(db);tutti.forEach(([c,t])=>b.set(doc(db,"avvisiPromo",c.id+"_"+t),{promoId:p.id,couponId:c.id,tipo:t,il:serverTimestamp(),da:S.me.nome||""}));await b.commit();log("avvisi promo esportati",{promo:p.titolo,righe:tutti.length});draw();}};
+ };
+ draw().catch(e=>box.innerHTML=idxLink(e));
+}
+
+/* ---------- PRIVACY GDPR ---------- */
+const TIPI={accesso:"Accesso / copia dei dati",rettifica:"Correzione dei dati",cancellazione:"Cancellazione (oblio)",opposizione:"Stop marketing / opposizione",portabilita:"Portabilità"};
+P.privacy=async()=>{
+ const T=[["richieste","Richieste dei clienti"],["conservazione","Conservazione dati"],["registro","Registro attività"],["trattamenti","Registro trattamenti"],["impostazioni","Impostazioni"]];
+ let tab=sessionStorage.getItem("gdprTab")||"richieste";if(!isAdmin())tab="trattamenti";
+ $("#main").innerHTML=`<div class="hd"><h1>Privacy GDPR</h1><span class="sp"></span><a class="btn ghost" style="text-decoration:none" target="_blank" href="${esc((S.cfg.urlCoupon||"https://pietrocrescenzipc-bot.github.io/penelope/coupon.html").replace("coupon.html","privacy.html"))}">📄 Informativa pubblica</a></div>
+ <div class="chips">${T.filter(t=>isAdmin()||t[0]==="trattamenti").map(([k,t])=>`<button class="chip ${k===tab?"on":""}" data-g="${k}">${t}</button>`).join("")}</div><div id="gB"></div>`;
+ $$("[data-g]").forEach(b=>b.onclick=()=>{sessionStorage.setItem("gdprTab",b.dataset.g);P.privacy();});
+ const B=$("#gB");
+ if(tab==="richieste"){
+  const s=await getDocs(query(collection(db,"richiesteGdpr"),orderBy("ricevutaIl","desc"),limit(100))).catch(()=>null);const L=s?s.docs.map(d=>({id:d.id,...d.data()})):[];
+  B.innerHTML=`<div class="card"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>Richieste degli interessati</b><div class="muted">Per legge vanno evase entro 30 giorni. Annota qui ogni richiesta arrivata a voce, per email o WhatsApp.</div></div><button class="btn gold" id="rN">+ Registra richiesta</button></div>
+  <table style="margin-top:12px"><thead><tr><th>Ricevuta</th><th>Cliente</th><th>Tipo</th><th>Scadenza</th><th>Stato</th><th></th></tr></thead><tbody>${L.map(r=>{const sc=addG(r.ricevuta,30),lt=r.stato==="aperta"&&sc<oggi();return `<tr><td>${itD(r.ricevuta)}</td><td>${esc(r.nome)}<div class="muted">${esc(r.telefono||"")}</div></td><td>${esc(TIPI[r.tipo]||r.tipo)}</td><td>${itD(sc)}</td><td><span class="bdg ${r.stato==="evasa"?"b-ok":lt?"b-ko":"b-w"}">${r.stato==="evasa"?"evasa "+itD(r.evasa):lt?"in ritardo":"aperta"}</span></td><td>${r.stato==="aperta"?`<button class="btn sm" data-r="${r.id}">Evadi</button>`:""}</td></tr>`;}).join("")||`<tr><td colspan="6" class="muted">Nessuna richiesta registrata</td></tr>`}</tbody></table></div>`;
+  $("#rN").onclick=()=>modal("Nuova richiesta privacy",`<label class="l">Cellulare del cliente</label><input class="f" id="qT" placeholder="333 123 4567"><label class="l">Nome</label><input class="f" id="qN"><label class="l">Tipo di richiesta</label><select class="f" id="qY">${Object.entries(TIPI).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select><div class="grid g2"><div><label class="l">Ricevuta il</label><input class="f" type="date" id="qD" value="${oggi()}"></div><div><label class="l">Canale</label><select class="f" id="qC"><option>di persona</option><option>email</option><option>WhatsApp</option><option>telefono</option><option>lettera/PEC</option></select></div></div><label class="l">Note</label><textarea class="f" id="qO" style="min-height:60px"></textarea>`,
+   async ov=>{const g=s=>ov.querySelector(s).value.trim(),t=telNorm(g("#qT"));await addDoc(collection(db,"richiesteGdpr"),{telefono:t?"+"+t:"",clienteId:t?"t"+t:null,nome:g("#qN"),tipo:g("#qY"),ricevuta:g("#qD"),canale:g("#qC"),note:g("#qO"),stato:"aperta",ricevutaIl:serverTimestamp(),registrataDa:S.me.nome||""});RICH++;P.privacy();});
+  $$("[data-r]").forEach(b=>b.onclick=()=>evadi(L.find(r=>r.id===b.dataset.r)));
+ }
+ if(tab==="conservazione"){
+  const lim=addG(oggi(),-Math.round(RET.conservazioneMesi*30.4));
+  const qV=query(C(),where("ultimaPresenza","<",lim)),qM=query(C(),where("presenze","==",0),where("dataRegistrazione","<",lim));
+  const [nV,nM]=await Promise.all([cnt(qV),cnt(qM)]);
+  B.innerHTML=`<div class="card"><b>Dati da non tenere oltre il necessario</b><div class="muted" style="margin:4px 0 14px">Regola impostata: ${RET.conservazioneMesi} mesi dall'ultima visita (modificabile in Impostazioni). I clienti oltre il limite vanno anonimizzati: restano i numeri per le statistiche, spariscono nome e contatti.</div>
+  <div class="grid g2"><div class="card kpi"><small>Ultima visita prima del ${itD(lim)}</small><b>${nV===null?"—":fmt(nV)}</b></div><div class="card kpi"><small>Mai venuti, registrati prima del ${itD(lim)}</small><b>${nM===null?"—":fmt(nM)}</b></div></div>
+  <div class="note" style="margin-top:14px">Prima di anonimizzare in blocco fai una prova con pochi clienti e verifica che lo storico importato da Pienissimo abbia le date di visita giuste: se mancano, il conteggio sopra è sottostimato o sbagliato.</div>
+  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost" id="vL">Vedi l'elenco</button><button class="btn red" id="vA" ${(nV||0)+(nM||0)?"":"disabled"}>Anonimizza i primi 100</button></div><div id="vE" style="margin-top:12px"></div></div>`;
+  const prendi=async()=>{const a=await getDocs(query(qV,limit(100))).catch(()=>({docs:[]})),b=await getDocs(query(qM,limit(100))).catch(()=>({docs:[]}));return [...a.docs,...b.docs].filter(d=>!d.data().anonimizzato).slice(0,100).map(d=>({id:d.id,...d.data()}));};
+  $("#vL").onclick=async()=>{const l=await prendi();$("#vE").innerHTML=`<table><thead><tr><th>Cliente</th><th>Ultima visita</th><th>Registrato</th></tr></thead><tbody>${l.map(c=>`<tr><td>${esc(c.nome)} ${esc(c.cognome||"")}</td><td>${itD(c.ultimaPresenza)}</td><td>${itD(c.dataRegistrazione)}</td></tr>`).join("")||'<tr><td colspan="3" class="muted">Nessuno</td></tr>'}</tbody></table>`;};
+  $("#vA").onclick=async()=>{const l=await prendi();if(!l.length)return;if(!confirm(`Anonimizzare ${l.length} clienti oltre il limite di conservazione? Non si può annullare.`))return;let n=0;for(const c of l){if(await anonimizza(c,true))n++;}log("anonimizzazione per conservazione",{clienti:n});toast(`${n} clienti anonimizzati`);P.privacy();};
+ }
+ if(tab==="registro"){
+  const s=await getDocs(query(collection(db,"registro"),orderBy("il","desc"),limit(150))).catch(()=>null);
+  B.innerHTML=`<div class="card"><b>Chi ha fatto cosa</b><div class="muted">Esportazioni, cancellazioni e cambi di consenso vengono registrati qui e non si possono modificare.</div><table style="margin-top:12px"><thead><tr><th>Quando</th><th>Chi</th><th>Azione</th><th>Dettagli</th></tr></thead><tbody>${(s?s.docs:[]).map(d=>{const r=d.data();return `<tr><td>${r.il?.toDate?r.il.toDate().toLocaleString("it-IT"):""}</td><td>${esc(r.da)}</td><td>${esc(r.azione)}</td><td class="muted">${esc([r.file,r.filtro,r.segmento,r.promo,r.cliente,r.righe!=null?r.righe+" righe":"",r.clienti!=null?r.clienti+" clienti":""].filter(Boolean).join(" · "))}</td></tr>`;}).join("")||'<tr><td colspan="4" class="muted">Nessuna attività</td></tr>'}</tbody></table></div>`;
+ }
+ if(tab==="trattamenti"){
+  const R=[["Prenotazioni e servizio al tavolo","Clienti","Nome, cellulare, email, note di servizio (anche allergie)","Contratto (art. 6.1.b); allergie: tutela della salute del cliente su sua richiesta","Titolare, staff di sala","24 mesi dall'ultima visita"],
+   ["Coupon e promozioni con QR","Clienti","Nome, cellulare, email, coupon usati, importo conto","Contratto (art. 6.1.b)","Titolare, staff","Fino a scadenza promo + 24 mesi"],
+   ["Fidelity a punti","Clienti iscritti","Anagrafica, punti, premi","Contratto (art. 6.1.b)","Titolare, staff","24 mesi dall'ultima visita"],
+   ["Marketing diretto (WhatsApp, SMS, email)","Clienti con consenso","Nome, contatti, data di nascita","Consenso (art. 6.1.a)","Titolare; fornitori invio come responsabili","Fino a revoca, max 24 mesi senza visite"],
+   ["Profilazione per offerte su misura","Clienti con consenso","Visite, spesa, preferenze, promo usate","Consenso (art. 6.1.a)","Titolare","12 mesi di storico"],
+   ["Gestione richieste privacy","Interessati","Dati della richiesta","Obbligo legale (art. 6.1.c)","Titolare","5 anni"]];
+  B.innerHTML=`<div class="card"><b>Registro delle attività di trattamento (art. 30 GDPR)</b><div class="muted">Bozza basata su come usate Galleon Club: va verificata con il consulente privacy. Puoi stamparla con Ctrl+P.</div>
+  <div style="margin-top:10px"><b>Titolare:</b> ${esc(S.cfg.titolare||"[da completare in Impostazioni]")} · <b>Sistemi:</b> Google Firebase (archivio e accessi), GitHub Pages (pagine pubbliche)</div>
+  <table style="margin-top:12px"><thead><tr><th>Trattamento</th><th>Interessati</th><th>Dati</th><th>Base giuridica</th><th>Chi accede</th><th>Conservazione</th></tr></thead><tbody>${R.map(r=>`<tr>${r.map((x,i)=>`<td${i?' class="muted"':""}>${i?esc(x):"<b>"+esc(x)+"</b>"}</td>`).join("")}</tr>`).join("")}</tbody></table>
+  <div class="sez">Misure di sicurezza</div><div class="muted">Accesso con email e password personali · ruoli Titolare/Sala con permessi diversi · esportazioni solo per i titolari e registrate · regole del database che impediscono letture dall'esterno · consensi separati e storicizzati · anonimizzazione a fine conservazione.</div></div>`;
+ }
+ if(tab==="impostazioni"){
+  B.innerHTML=`<div class="card"><b>Dati del titolare</b><label class="l">Ragione sociale, P. IVA, indirizzo</label><input class="f" id="iT" value="${esc(S.cfg.titolare||"")}" placeholder="es. Galleon srl · P.IVA 0123… · Via …, Marsciano"><label class="l">Email per le richieste privacy</label><input class="f" id="iE" value="${esc(S.cfg.emailPrivacy||"")}">
+  <label class="l">Indirizzo della pagina coupon (pubblica)</label><input class="f" id="iU" value="${esc(S.cfg.urlCoupon||"https://pietrocrescenzipc-bot.github.io/penelope/coupon.html")}">
+  <div class="sez">Conservazione</div><div class="grid g3"><div><label class="l">Cliente inattivo dopo (giorni)</label><input class="f" type="number" id="iI" value="${RET.inattivoGg}"></div><div><label class="l">Conservazione dati (mesi)</label><input class="f" type="number" id="iC" value="${RET.conservazioneMesi}"></div><div><label class="l">Storico profilazione (mesi)</label><input class="f" type="number" id="iP" value="${RET.profilazioneMesi}"></div></div>
+  <button class="btn ok" style="margin-top:16px" id="iS">Salva</button></div>`;
+  $("#iS").onclick=async()=>{const g=s=>$(s).value.trim();const ret={inattivoGg:+g("#iI")||60,conservazioneMesi:+g("#iC")||24,profilazioneMesi:+g("#iP")||12};
+   await setDoc(doc(db,"impostazioni","locale"),{titolare:g("#iT"),emailPrivacy:g("#iE"),urlCoupon:g("#iU")},{merge:true});await setDoc(doc(db,"impostazioni","gdpr"),{ret},{merge:true});
+   Object.assign(S.cfg,{titolare:g("#iT"),emailPrivacy:g("#iE"),urlCoupon:g("#iU")});Object.assign(RET,ret);log("impostazioni privacy modificate");toast("Salvato");};
+ }
+};
+async function evadi(r){
+ let c=null;if(r.clienteId){const s=await getDoc(doc(db,"clienti",r.clienteId)).catch(()=>null);if(s?.exists())c={id:s.id,...s.data()};}
+ const az={accesso:"Scarica il file con tutti i suoi dati e invialo al cliente.",portabilita:"Scarica il file (formato JSON leggibile da altri sistemi) e invialo al cliente.",cancellazione:"Anonimizza il cliente: nome, contatti, note, coupon vengono cancellati.",opposizione:"Togli il consenso marketing e profilazione.",rettifica:"Correggi i dati dalla scheda cliente."}[r.tipo];
+ const ov=modal("Evadi: "+(TIPI[r.tipo]||r.tipo),`<div><b>${esc(r.nome)}</b> ${esc(r.telefono||"")}</div><div class="muted" style="margin:6px 0 12px">${esc(r.note||"")}</div>${c?`<div class="note">${az}</div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${r.tipo==="accesso"||r.tipo==="portabilita"?`<button class="btn" id="eX">📦 Scarica dati</button>`:""}${r.tipo==="cancellazione"?`<button class="btn red" id="eD">🗑 Anonimizza ora</button>`:""}${r.tipo==="opposizione"?`<button class="btn" id="eO">🚫 Togli consensi</button>`:""}${r.tipo==="rettifica"?`<button class="btn" id="eR">✎ Apri scheda</button>`:""}</div>`:`<div class="note">Nessun cliente trovato con questo numero: rispondi al richiedente che non abbiamo suoi dati.</div>`}<label class="l">Esito / risposta data</label><textarea class="f" id="eN" style="min-height:60px"></textarea>`,
+  async ov=>{await updateDoc(doc(db,"richiesteGdpr",r.id),{stato:"evasa",evasa:oggi(),esito:ov.querySelector("#eN").value.trim(),evasaDa:S.me.nome||""});log("richiesta privacy evasa",{cliente:r.clienteId||r.telefono});RICH=Math.max(0,RICH-1);P.privacy();},"Segna come evasa");
+ if(!c)return;
+ ov.querySelector("#eX")&&(ov.querySelector("#eX").onclick=()=>esportaInteressato(c));
+ ov.querySelector("#eD")&&(ov.querySelector("#eD").onclick=async()=>{if(await anonimizza(c))ov.querySelector("#eN").value="Dati anonimizzati il "+itD(oggi());});
+ ov.querySelector("#eO")&&(ov.querySelector("#eO").onclick=async()=>{await updateDoc(doc(db,"clienti",c.id),{"consensi.marketing":false,"consensi.profilazione":false,consensiLog:arrayUnion({data:oggi(),fonte:"opposizione/revoca richiesta",da:S.me.nome||"",marketing:false,profilazione:false})});log("consensi revocati su richiesta",{cliente:c.id});ov.querySelector("#eN").value="Consensi marketing e profilazione revocati il "+itD(oggi());toast("Consensi tolti");});
+ ov.querySelector("#eR")&&(ov.querySelector("#eR").onclick=()=>{ov.remove();CF.cur=c.id;vai("clienti");});
+}
+
+/* ---------- STAFF ---------- */
+const RUOLI={admin:["Titolare","Tutto: promo, esportazioni, privacy, staff e ruoli"],sala:["Sala","Clienti, prenotazioni, fidelity e scanner. Niente esportazioni né privacy"]};
+let AUTH2=null;
+const auth2=()=>{if(!AUTH2){const a2=initializeApp(app.options,"creaStaff");AUTH2=getAuth(a2);}return AUTH2;};
+P.staff=async()=>{
+ if(!isAdmin()){vai("home");return;}
+ const [s,sd]=await Promise.all([getDocs(collection(db,"staff")),getDocs(collection(db,"staffDisattivato")).catch(()=>({docs:[]}))]);const L=[...s.docs.map(d=>({uid:d.id,...d.data()})),...sd.docs.map(d=>({uid:d.id,...d.data(),disattivo:true}))].sort((a,b)=>(a.ruolo==="admin"?0:1)-(b.ruolo==="admin"?0:1)||String(a.nome).localeCompare(String(b.nome)));
+ $("#main").innerHTML=`<div class="hd"><h1>Staff e ruoli</h1><span class="sub">${L.length} persone</span><span class="sp"></span><button class="btn gold" id="stN">+ Aggiungi persona</button></div>
+ <div class="grid g2" style="margin-bottom:16px">${Object.entries(RUOLI).map(([k,[t,d]])=>`<div class="card"><span class="bdg ${k==="admin"?"b-w":"b-b"}">${t}</span><div style="margin-top:8px">${d}</div></div>`).join("")}</div>
+ <div class="card" style="padding:6px 10px"><table><thead><tr><th>Persona</th><th>Ruolo</th><th>Stato</th><th></th></tr></thead><tbody>${L.map(u=>`<tr><td><div style="display:flex;gap:12px;align-items:center"><div class="av">${iniz(u.nome)}</div><div><b>${esc(u.nome||"—")}</b>${u.uid===S.me.uid?' <span class="bdg b-g">sei tu</span>':""}<div class="muted">${esc(u.email||"")}${u.mansione?" · "+esc(u.mansione):""}</div></div></div></td>
+ <td><select class="f" style="width:auto" data-r="${u.uid}" ${u.uid===S.me.uid?"disabled":""}>${Object.entries(RUOLI).map(([k,[t]])=>`<option value="${k}" ${(u.ruolo||"sala")===k?"selected":""}>${t}</option>`).join("")}</select></td>
+ <td>${u.disattivo?'<span class="bdg b-ko">disattivato</span>':'<span class="bdg b-ok">attivo</span>'}</td>
+ <td style="text-align:right">${u.uid===S.me.uid?"":`<button class="btn ghost sm" data-e="${u.uid}">✎ Modifica</button>`}</td></tr>`).join("")}</tbody></table></div>
+ <div class="muted" style="margin-top:12px">Il tuo ruolo non si può cambiare da qui, così non resti mai senza accesso da titolare.</div>`;
+ $$("[data-r]").forEach(x=>x.onchange=async()=>{await updateDoc(doc(db,"staff",x.dataset.r),{ruolo:x.value});log("ruolo modificato",{cliente:x.dataset.r,ruolo:x.value});toast("Ruolo aggiornato");P.staff();});
+ $$("[data-e]").forEach(b=>b.onclick=()=>modStaff(L.find(u=>u.uid===b.dataset.e)));
+ $("#stN").onclick=()=>nuovoStaff();
+};
+function nuovoStaff(){
+ modal("Aggiungi una persona dello staff",`<div class="grid g2"><div><label class="l">Nome e cognome *</label><input class="f" id="nN" placeholder="es. Giulia Rossi"></div><div><label class="l">Mansione</label><input class="f" id="nM" placeholder="es. cameriera, cassa, pizzaiolo"></div></div>
+ <label class="l">Email (servirà per entrare) *</label><input class="f" id="nE" type="email" autocomplete="off">
+ <div class="grid g2"><div><label class="l">Password iniziale * (almeno 6 caratteri)</label><input class="f" id="nP" type="text" autocomplete="new-password"></div><div><label class="l">Ruolo</label><select class="f" id="nR">${Object.entries(RUOLI).map(([k,[t]])=>`<option value="${k}" ${k==="sala"?"selected":""}>${t}</option>`).join("")}</select></div></div>
+ <div class="note" style="margin-top:14px">Comunica la password di persona, non per messaggio. Dopo il primo accesso la persona può cambiarla con "Password dimenticata" dall'email.</div>`,
+ async ov=>{const g=s=>ov.querySelector(s).value.trim();const nome=g("#nN"),email=g("#nE").toLowerCase(),pw=ov.querySelector("#nP").value,ruolo=g("#nR");
+  if(!nome||!email){toast("Servono nome ed email");return false;}if(pw.length<6){toast("Password di almeno 6 caratteri");return false;}
+  try{const a=auth2();const cr=await createUserWithEmailAndPassword(a,email,pw);const uid=cr.user.uid;await signOut(a);
+   await setDoc(doc(db,"staff",uid),{nome,email,ruolo,mansione:g("#nM")||null,creatoIl:oggi(),creatoDa:S.me.nome||""});
+   log("staff aggiunto",{cliente:uid,ruolo});toast(nome+" aggiunto allo staff");P.staff();}
+  catch(e){toast(e.code==="auth/email-already-in-use"?"Questa email ha già un account: chiedi l'UID a Firebase o usa un'altra email":e.code==="auth/invalid-email"?"Email non valida":"Errore: "+(e.code||e.message));return false;}
+ },"Crea account");
+}
+function modStaff(u){
+ const ov=modal("Modifica "+(u.nome||""),`<div class="grid g2"><div><label class="l">Nome e cognome</label><input class="f" id="mN" value="${esc(u.nome||"")}"></div><div><label class="l">Mansione</label><input class="f" id="mM" value="${esc(u.mansione||"")}"></div></div>
+ <label class="l">Ruolo</label><select class="f" id="mR">${Object.entries(RUOLI).map(([k,[t]])=>`<option value="${k}" ${(u.ruolo||"sala")===k?"selected":""}>${t}</option>`).join("")}</select>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">${u.email?`<button class="btn ghost sm" id="mP">✉️ Invia email per nuova password</button>`:""}<button class="btn ${u.disattivo?"ok":"red"} sm" id="mD">${u.disattivo?"✓ Riattiva accesso":"⛔ Togli accesso"}</button></div>
+ <div class="muted" style="margin-top:8px">"Togli accesso" blocca subito l'ingresso a Galleon Club e Penelope. Lo storico delle sue azioni resta.</div>`,
+ async ov=>{const g=s=>ov.querySelector(s).value.trim();await updateDoc(doc(db,"staff",u.uid),{nome:g("#mN"),mansione:g("#mM")||null,ruolo:g("#mR")});log("staff modificato",{cliente:u.uid});toast("Salvato");P.staff();});
+ if(u.email)ov.querySelector("#mP").onclick=async()=>{try{await sendPasswordResetEmail(auth,u.email);toast("Email inviata a "+u.email);}catch(e){toast("Errore: "+(e.code||e.message));}};
+ ov.querySelector("#mD").onclick=async()=>{
+  if(!u.disattivo){if(!confirm(`Togliere l'accesso a ${u.nome}?`))return;const {uid,...dati}=u;await setDoc(doc(db,"staffDisattivato",uid),{...dati,disattivatoIl:oggi(),da:S.me.nome||""});await deleteDoc(doc(db,"staff",uid));log("accesso staff tolto",{cliente:uid});}
+  else{const {uid,disattivo,...dati}=u;await setDoc(doc(db,"staff",uid),{...dati,riattivatoIl:oggi()});await deleteDoc(doc(db,"staffDisattivato",uid));log("accesso staff riattivato",{cliente:uid});}
+  ov.remove();toast("Fatto");P.staff();};
+}
+</script>
+</body>
+</html>
